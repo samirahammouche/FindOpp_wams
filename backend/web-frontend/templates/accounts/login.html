@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/signin.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="si">
+    {% include "partials/auth_hero.html" %}
+    <div class="si-panel">
+      <a class="si-back" href="{% url 'core:home' %}">← Back to FindOpp</a>
+      <form class="si-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}" />
+        <span class="si-eyebrow">Sign in</span>
+        <h1 class="si-title">Welcome <em>back.</em></h1>
+        <p class="si-sub">One sign-in for organizers and administrators.</p>
+
+        <label class="si-label" for="email">Email address</label>
+        <input id="email" class="si-input" type="email" name="email" autocomplete="email"
+          value="{{ email }}" required />
+
+        <label class="si-label" for="password">Password</label>
+        <input id="password" class="si-input" type="password" name="password"
+          autocomplete="current-password" required />
+
+        <div class="si-row">
+          <label class="si-check">
+            <input type="checkbox" name="remember" {% if request.POST.remember %}checked{% endif %} />
+            <span>Keep me signed in</span>
+          </label>
+        </div>
+
+        {% if error %}
+          <div class="si-note si-note--error" role="alert">{{ error }}</div>
+        {% else %}
+          <div class="si-note">
+            <strong>Your role is recognized automatically after sign-in.</strong>
+            <span>You’ll go straight to your space.</span>
+          </div>
+        {% endif %}
+
+        <button class="si-btn" type="submit">Sign in</button>
+        <a class="si-create" href="{% url 'accounts:register' %}">Create an organizer account</a>
+        <p class="si-foot">Visitors can browse FindOpp freely, without an account.</p>
+      </form>
+    </div>
+  </div>
+{% endblock %}

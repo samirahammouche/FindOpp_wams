@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="home">
+    <header class="hm-nav">
+      <div class="hm-wrap hm-nav__in">
+        <a href="{% url 'core:home' %}" class="hm-brand" aria-label="FindOpp home">
+          <img class="hm-brand__logo" src="{% static 'images/logo.svg' %}" alt="FindOpp" />
+        </a>
+        <nav class="hm-nav__links" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#categories">Categories</a>
+          <a href="#opportunities">Opportunities</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="{% url 'accounts:login' %}" class="hm-btn hm-btn--navy hm-nav__cta">
+          Organizer Space
+          {% include "partials/icon.html" with icon_name="arrow" icon_size=13 %}
+        </a>
+      </div>
+    </header>
+
+    <section class="hm-hero" style="--img: url('{% static 'images/screen.png' %}')">
+      <div class="hm-wrap hm-hero__in">
+        <h1>Discover Your Next <br />Opportunity</h1>
+        <p>Explore top hackathons, campus clubs, exclusive scholarships, research internships, and career programs all in one unified ecosystem.</p>
+
+        <form class="hm-search" method="get" action="{% url 'core:home' %}#opportunities">
+          {% include "partials/icon.html" with icon_name="search" icon_size=18 %}
+          <input name="search" value="{{ search }}"
+            placeholder="Search events, clubs, scholarships, internships..."
+            aria-label="Search opportunities" />
+          <span class="hm-search__sep"></span>
+          <label class="hm-select">
+            <select name="category" aria-label="Type">
+              {% for category in categories %}
+                <option value="{{ category.key }}" {% if selected_category == category.key %}selected{% endif %}>
+                  {% if category.key == "all" %}All Types{% else %}{{ category.label }}{% endif %}
+                </option>
+              {% endfor %}
+            </select>
+            {% include "partials/icon.html" with icon_name="chevron" icon_size=12 %}
+          </label>
+          <button class="hm-btn hm-btn--lilac" type="submit">Explore
+            {% include "partials/icon.html" with icon_name="arrow" icon_size=13 %}
+          </button>
+        </form>
+
+        <div class="hm-chips">
+          {% for category in categories %}{% if category.key != "all" %}
+            <a class="hm-chip" href="?category={{ category.key }}&amp;search={{ search|urlencode }}#opportunities">
+              {% include "partials/icon.html" with icon_name=category.icon icon_size=13 %}
+              {% if category.key == "scholarship" %}Scholarships &amp; Grants
+              {% elif category.key == "event" %}Events &amp; Conferences
+              {% elif category.key == "club" %}Student Clubs
+              {% else %}{{ category.label }}{% endif %}
+            </a>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="hm-about" id="about">
+      <div class="hm-wrap hm-about__grid">
+        <div>
+          <span class="hm-tag hm-tag--about">
+            {% include "partials/icon.html" with icon_name="cap" icon_size=13 %} ABOUT FINDOPP
+          </span>
+          <h2 class="hm-h2 hm-h2--about">We bridge the gap to <br /><em>your future.</em></h2>
+          <p class="hm-lead">Life-changing opportunities, brought closer.</p>
+          <p class="hm-muted">FindOpp was built on a simple premise: life-changing opportunities shouldn’t be scattered, opaque, or locked away. We bring on-campus organizations, cutting-edge hackathons, and high-impact fellowships into one seamless experience.</p>
+          <ul class="hm-features">
+            {% for feature in features %}
+              <li>
+                <span class="hm-feat__ico hm-feat__ico--{{ feature.tone }}">
+                  {% include "partials/icon.html" with icon_name=feature.icon icon_size=18 %}
+                </span>
+                <div><strong>{{ feature.title }}</strong><p>{{ feature.text }}</p></div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="hm-about__media">
+          <span class="hm-orb" aria-hidden="true">
+            {% include "partials/icon.html" with icon_name="globe" icon_size=18 %}
+          </span>
+          <div class="hm-about__img" style="background-image: url('{% static 'images/image 1.png' %}')" role="img" aria-label="Students studying together"></div>
+          <div class="hm-float hm-float--top">
+            <span class="hm-float__check">{% include "partials/icon.html" with icon_name="check" icon_size=14 %}</span>
+            <div><strong>98% verified</strong><small>Find your next with confidence</small></div>
+          </div>
+          <div class="hm-float hm-float--join">
+            <span class="hm-float__ico">{% include "partials/icon.html" with icon_name="cap" icon_size=18 %}</span>
+            <div><strong>Join 45k+ Active Students</strong><small>Connecting from over 120+ partnered colleges worldwide.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hm-offer" id="categories">
+      <div class="hm-wrap hm-offer__in">
+        <h2 class="hm-center">What We Offer</h2>
+        <p class="hm-center hm-muted">Tailored pathways for every phase of your university and post-graduate journey.</p>
+        <div class="hm-offer__grid">
+          {% for offer in offers %}
+            <article class="hm-offer__card">
+              <span class="hm-offer__ring">
+                <img class="hm-offer__art{% if offer.club_badge %} hm-offer__art--club{% endif %}"
+                  src="{% static offer.image %}" alt="" />
+              </span>
+              <h3>{{ offer.title }}</h3>
+              <p>{{ offer.text }}</p>
+              <a class="hm-link" href="?category={{ offer.category }}&amp;search={{ search|urlencode }}#opportunities">
+                {{ offer.link }} {% include "partials/icon.html" with icon_name="arrow" icon_size=13 %}
+              </a>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="hm-latest" id="opportunities">
+      <div class="hm-wrap">
+        <div class="hm-latest__head">
+          <div>
+            <span class="hm-tag hm-tag--latest">
+              <span class="hm-tag__dot">{% include "partials/icon.html" with icon_name="cap" icon_size=10 %}</span>
+              FIND YOUR NEXT
+            </span>
+            <h2 class="hm-h2">Latest <em>Opportunities</em></h2>
+            <p class="hm-muted">Explore {{ total }} verified hackathons, scholarships, events and student clubs.</p>
+          </div>
+          <form class="hm-field" method="get" action="{% url 'core:home' %}#opportunities">
+            {% include "partials/icon.html" with icon_name="search" icon_size=15 %}
+            <input type="hidden" name="category" value="{{ selected_category }}" />
+            <input name="search" value="{{ search }}" placeholder="Search by keyword or organization..."
+              aria-label="Search by keyword or organization" />
+          </form>
+        </div>
+
+        <nav class="hm-tabs" role="tablist" aria-label="Opportunity categories">
+          {% for category in categories %}
+            <a role="tab" aria-selected="{% if selected_category == category.key %}true{% else %}false{% endif %}"
+              class="hm-tab hm-tab--{{ category.key }}{% if selected_category == category.key %} is-on{% endif %}"
+              href="?category={{ category.key }}&amp;search={{ search|urlencode }}#opportunities">
+              <span class="hm-tab__ico">{% include "partials/icon.html" with icon_name=category.icon icon_size=13 %}</span>
+              {{ category.label }}
+            </a>
+          {% endfor %}
+        </nav>
+
+        <div class="hm-active">
+          <span>Active filters:</span>
+          {% if selected_category != "all" %}
+            <span class="hm-pill">{% for category in categories %}{% if category.key == selected_category %}{{ category.label }}{% endif %}{% endfor %}</span>
+          {% endif %}
+          {% if search %}<span class="hm-pill">Search: {{ search }}</span>{% endif %}
+          <a class="hm-clear" href="{% url 'core:home' %}#opportunities">Clear all</a>
+          <small>Approved, upcoming opportunities</small>
+        </div>
+
+        <div class="hm-latest__grid">
+          <aside class="hm-side">
+            <div class="hm-side__box">
+              <h4>Explore opportunities</h4>
+              <p class="hm-muted">Use the search and category filters to find approved events published by organizers.</p>
+            </div>
+            <div class="hm-alert">
+              <small>{% include "partials/icon.html" with icon_name="bolt" icon_size=11 %} STAY ONE STEP AHEAD</small>
+              <h4>Create an alert</h4>
+              <p>Your next opportunity, straight to your inbox.</p>
+              <a href="{% url 'accounts:register' %}" class="hm-btn hm-btn--lilac">
+                Create an alert {% include "partials/icon.html" with icon_name="out" icon_size=12 %}
+              </a>
+            </div>
+          </aside>
+
+          <div>
+            <div class="hm-list">
+              {% if events_error %}
+                <div class="hm-empty" role="alert">
+                  <p>We could not load opportunities: {{ events_error }}</p>
+                  <a class="hm-clear" href="?category={{ selected_category }}&amp;search={{ search|urlencode }}#opportunities">Try again</a>
+                </div>
+              {% elif events %}
+                {% for event in events %}
+                  <article class="hm-card">
+                    <div class="hm-card__row">
+                      <div class="hm-card__thumbWrap">
+                        <div class="hm-card__thumb"{% if event.image %} style="background-image: url('{{ event.image }}')"{% endif %}></div>
+                      </div>
+                      <div class="hm-card__main">
+                        <div class="hm-card__top">
+                          <span class="hm-kind hm-kind--{{ event.category_key }}">{{ event.category_label }}</span>
+                          <span class="hm-org">Organizer #{{ event.organisateurId }}
+                            {% include "partials/icon.html" with icon_name="check" icon_size=11 %}
+                          </span>
+                        </div>
+                        <h3><a href="{% url 'events:detail' event_id=event.id %}" class="hm-card__titleLink">{{ event.titre }}</a></h3>
+                        <div class="hm-meta">
+                          <span>{% include "partials/icon.html" with icon_name="pin" icon_size=12 %} {{ event.place }}</span>
+                          {% if event.reward %}<span class="hm-meta--money">{% include "partials/icon.html" with icon_name="coin" icon_size=12 %} {{ event.reward }}</span>{% endif %}
+                          <span>{% include "partials/icon.html" with icon_name="calendar" icon_size=12 %} {{ event.deadline_display }}</span>
+                        </div>
+                      </div>
+                      <div class="hm-card__side">
+                        <div class="hm-card__status">
+                          {% if event.applications_open %}
+                            <strong>Applications open</strong><small class="hm-open-date">Deadline {{ event.deadline_display }}</small>
+                          {% else %}
+                            <strong class="hm-late">Applications closed</strong><small>{{ event.deadline_display }}</small>
+                          {% endif %}
+                        </div>
+                        <a href="{% url 'events:detail' event_id=event.id %}" class="hm-btn hm-btn--navy hm-card__cta">
+                          View opportunity {% include "partials/icon.html" with icon_name="out" icon_size=12 %}
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                {% endfor %}
+              {% else %}
+                <p class="hm-empty">No opportunities match your search yet.</p>
+              {% endif %}
+            </div>
+
+            <div class="hm-pager">
+              <small>Showing {{ first_result }}–{{ last_result }} of {{ total }} opportunities</small>
+              <div>
+                {% if page > 1 %}
+                  <a class="hm-pager__nav" href="?search={{ search|urlencode }}&amp;category={{ selected_category }}&amp;page={{ page|add:'-1' }}#opportunities">Previous</a>
+                {% else %}<button class="hm-pager__nav" disabled>Previous</button>{% endif %}
+                {% for page_number in page_numbers %}
+                  <a class="{% if page == page_number %}is-on{% endif %}"
+                    href="?search={{ search|urlencode }}&amp;category={{ selected_category }}&amp;page={{ page_number }}#opportunities"
+                    {% if page == page_number %}aria-current="page"{% endif %}>{{ page_number }}</a>
+                {% endfor %}
+                {% if total_pages > 3 and page_numbers|last < total_pages %}
+                  <span>…</span>
+                  <a class="{% if page == total_pages %}is-on{% endif %}"
+                    href="?search={{ search|urlencode }}&amp;category={{ selected_category }}&amp;page={{ total_pages }}#opportunities">{{ total_pages }}</a>
+                {% endif %}
+                {% if page < total_pages %}
+                  <a class="hm-pager__nav" href="?search={{ search|urlencode }}&amp;category={{ selected_category }}&amp;page={{ page|add:'1' }}#opportunities">Next</a>
+                {% else %}<button class="hm-pager__nav" disabled>Next</button>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hm-cta">
+      <div class="hm-wrap">
+        <h2>Make your next move count.</h2>
+        <p>Your next life-changing conference keynote, inspiring hackathon, or fully-funded global scholarship is just one discovery away.</p>
+        <div class="hm-cta__btns">
+          <a class="hm-btn hm-btn--white" href="#opportunities">START EXPLORING NOW {% include "partials/icon.html" with icon_name="out" icon_size=12 %}</a>
+          <a href="{% url 'accounts:register' %}" class="hm-btn hm-btn--ghost">POST AN OPPORTUNITY {% include "partials/icon.html" with icon_name="out" icon_size=12 %}</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hm-footer" id="contact">
+      <div class="hm-wrap hm-footer__grid">
+        <div>
+          <a href="{% url 'core:home' %}" class="hm-brand hm-brand--light">
+            <img class="hm-brand__logo" src="{% static 'images/logo.svg' %}" alt="FindOpp" />
+          </a>
+          <p>Empowering university students to discover curated hackathons, scholarships, events and student clubs in Algeria and worldwide.</p>
+        </div>
+        {% for title, links in footer_columns %}
+          <div>
+            <h5>{{ title }}</h5>
+            <ul>{% for label in links %}<li><a href="#opportunities">{{ label }}</a></li>{% endfor %}</ul>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="hm-wrap hm-footer__bar">
+        <small>© {% now "Y" %} FindOpp Inc. Built for ambitious university talent.</small>
+        <small>CURATED OPPORTUNITIES WORLDWIDE · ALGERIA &amp; GLOBAL</small>
+      </div>
+    </footer>
+  </div>
+{% endblock %}

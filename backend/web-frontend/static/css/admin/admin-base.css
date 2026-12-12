@@ -1,0 +1,63 @@
+@import './variables.css';
+
+.admin-layout {
+  min-width: 1280px;
+  background: var(--page-bg);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.admin-layout) h1,
+:where(.admin-layout) h2,
+:where(.admin-layout) h3,
+:where(.admin-layout) p {
+  margin: 0;
+}
+
+:where(.admin-layout) button,
+:where(.admin-layout) input,
+:where(.admin-layout) select,
+:where(.admin-layout) textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.admin-layout) button {
+  cursor: pointer;
+}
+
+:where(.admin-layout) button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+:where(.admin-layout) a {
+  color: var(--royal);
+  text-decoration: none;
+}
+
+:where(.admin-layout) :focus-visible {
+  outline: 2px solid var(--royal);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}

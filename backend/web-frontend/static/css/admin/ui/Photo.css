@@ -1,0 +1,28 @@
+.ui-photo {
+  display: inline-flex;
+  flex: none;
+  border-radius: 12px;
+  background: var(--photo-bg);
+  background-position: center;
+  background-size: cover;
+}
+
+.ui-photo--ah {
+  background-image: var(--photo-ah);
+}
+
+.ui-photo--as {
+  background-image: var(--photo-as);
+}
+
+.ui-photo--cd {
+  background-image: var(--photo-cd);
+}
+
+.ui-photo--ef {
+  background-image: var(--photo-ef);
+}
+
+.ui-photo--dg {
+  background-image: var(--photo-dg);
+}

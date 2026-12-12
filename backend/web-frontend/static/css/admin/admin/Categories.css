@@ -1,0 +1,52 @@
+.categories-section {
+  position: relative;
+  height: 395px;
+}
+
+.categories-section__title {
+  position: absolute;
+  top: 60px;
+  right: 32px;
+  left: 32px;
+}
+
+.categories-section__title .page-title__heading {
+  font-size: 36px;
+  line-height: 43px;
+}
+
+.categories-section__title .page-title__subtitle {
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.categories-cards {
+  position: absolute;
+  top: 167px;
+  left: 32px;
+  display: flex;
+  gap: 14px;
+}
+
+.category-card {
+  position: relative;
+  width: 212px;
+  height: 184px;
+  padding: 20px;
+}
+
+.category-card__name {
+  position: absolute;
+  top: 88px;
+  left: 20px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.category-card__count {
+  position: absolute;
+  top: 120px;
+  left: 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}

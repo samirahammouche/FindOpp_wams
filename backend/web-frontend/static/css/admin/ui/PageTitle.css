@@ -1,0 +1,19 @@
+.page-title__heading {
+  color: var(--navy);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.page-title__italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.page-title__subtitle {
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+}

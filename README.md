@@ -140,6 +140,22 @@ npm start
 
 The website is then available at http://localhost:3000.
 
+### Django template frontend
+
+The server-rendered home, sign-in, and organizer sign-up pages are in `backend/web-frontend`.
+Run this frontend separately with the API services available at the URLs in its `.env.example`:
+
+```bash
+cd backend/web-frontend
+python -m venv venv
+venv\Scripts\activate          # Windows
+source venv/bin/activate        # Mac / Linux
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 8000
+```
+
+The Django frontend is then available at http://localhost:8000.
 
 ## Git workflow
 

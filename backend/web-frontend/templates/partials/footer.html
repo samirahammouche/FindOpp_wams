@@ -1,0 +1,46 @@
+<footer class="site-footer" id="contact">
+  <div class="site-wrap site-footer__cols">
+    <p class="site-footer__about">
+      Empowering university students to discover curated hackathons, scholarships, events and student clubs in Algeria and worldwide.
+    </p>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="{% url 'core:home' %}#opportunities">All Opportunities</a></li>
+        <li><a href="{% url 'core:home' %}#opportunities">Featured</a></li>
+        <li><a href="{% url 'events:list' %}">Student Events</a></li>
+        <li><a href="{% url 'events:list' %}">Upcoming Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="{% url 'core:home' %}#categories">Hackathons</a></li>
+        <li><a href="{% url 'core:home' %}#categories">Scholarships</a></li>
+        <li><a href="{% url 'core:home' %}#categories">Events</a></li>
+        <li><a href="{% url 'core:home' %}#categories">Student Clubs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="{% url 'core:home' %}#about">About Us</a></li>
+        <li><a href="{% url 'accounts:register' %}">Partner With Us</a></li>
+        <li><a href="{% url 'core:home' %}">Careers</a></li>
+        <li><a href="{% url 'core:home' %}">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="{% url 'core:home' %}">Privacy Policy</a></li>
+        <li><a href="{% url 'core:home' %}">Terms of Service</a></li>
+        <li><a href="{% url 'core:home' %}">Security</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-wrap site-footer__bar">
+    <p>&copy; {% now "Y" %} FindOpp Inc. Built for ambitious university talent.</p>
+    <p class="site-footer__tag">Curated opportunities worldwide &bull; Algeria &amp; Global</p>
+  </div>
+</footer>

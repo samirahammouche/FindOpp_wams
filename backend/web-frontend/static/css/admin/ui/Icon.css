@@ -1,0 +1,64 @@
+.ui-icon {
+  display: block;
+  flex: none;
+}
+
+.ui-icon--navy {
+  color: var(--navy);
+}
+
+.ui-icon--royal {
+  color: var(--royal);
+}
+
+.ui-icon--green {
+  color: var(--green);
+}
+
+.ui-icon--amber {
+  color: var(--amber);
+}
+
+.ui-icon--rose {
+  color: var(--rose);
+}
+
+.ui-icon--white {
+  color: var(--white);
+}
+
+.ui-icon--secondary {
+  color: var(--text-secondary);
+}
+
+.icon-blob {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 46% 54% 57% 43% / 52% 45% 55% 48%;
+}
+
+.icon-blob--blue {
+  background: var(--blob-blue);
+}
+
+.icon-blob--yellow {
+  background: var(--blob-yellow);
+}
+
+.icon-blob--mint {
+  background: var(--blob-mint);
+}
+
+.icon-blob--purple {
+  background: var(--blob-purple);
+}
+
+.icon-blob--pink {
+  background: var(--blob-pink);
+}
+
+.icon-blob--on-dark .ui-icon {
+  color: var(--white);
+}

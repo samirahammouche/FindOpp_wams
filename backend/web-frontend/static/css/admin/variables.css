@@ -1,0 +1,63 @@
+.admin-layout {
+  --navy: #0f1e33;
+  --royal: #1e4e8c;
+  --text-secondary: #687381;
+  --white: #ffffff;
+  --page-bg: #f5f1e8;
+  --sidebar-soft: #20324a;
+  --soft-button: #f1f4f8;
+  --segmented-bg: #f1f3f8;
+  --segmented-selected-border: #dde2ec;
+  --search-bg: #f5f7fa;
+  --table-header-bg: #f5f7fa;
+  --divider: #eef1f5;
+  --chart-grid: #e8ecf1;
+  --green: #277351;
+  --toggle-green: #2a6f4e;
+  --red: #b94250;
+  --amber: #98620a;
+  --rose: #aa456a;
+  --lavender: #b8a9e8;
+
+  --badge-hackathon-bg: #eaf0f8;
+  --badge-hackathon-text: #1e4e8c;
+  --badge-scholarship-bg: #e9f3ed;
+  --badge-scholarship-text: #277351;
+  --badge-event-bg: #fff3d9;
+  --badge-event-text: #98620a;
+  --badge-pending-bg: #fff3d9;
+  --badge-pending-text: #98620a;
+  --badge-approved-bg: #e9f3ed;
+  --badge-approved-text: #277351;
+  --badge-draft-bg: #eef0f3;
+  --badge-draft-text: #687381;
+  --badge-club-bg: #f8eaf0;
+  --badge-club-text: #aa456a;
+  --badge-type-bg: #f0f3f8;
+  --badge-type-text: #1e4e8c;
+  --badge-rejected-bg: #f9ecee;
+  --badge-rejected-text: #b94250;
+
+  --blob-blue: #a9c6f0;
+  --blob-yellow: #f6d58a;
+  --blob-mint: #a8e3d2;
+  --blob-purple: #b8a9e8;
+  --blob-pink: #f4a7b9;
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+
+  --card-radius: 20px;
+  --card-shadow: 0 4px 9px rgba(15, 30, 51, 0.04);
+  --focus-ring: rgba(30, 78, 140, 0.28);
+  --overlay: rgba(15, 30, 51, 0.35);
+  --photo-bg: #e9eef6;
+  --photo-ah: linear-gradient(135deg, #a5acb5 0%, #626269 34%, #c9bfba 56%, #9a8b87 100%);
+  --photo-as: linear-gradient(180deg, #cdd7d9 0%, #fee3ca 46%, #4f645f 70%, #343121 100%);
+  --photo-cd: linear-gradient(135deg, #828791 0%, #b7bec6 38%, #cfd5dc 72%, #e8ebef 100%);
+  --photo-ef: linear-gradient(135deg, #8c8d85 0%, #4d4a40 34%, #bc9e92 70%, #868682 100%);
+  --photo-dg: linear-gradient(135deg, #929ea7 0%, #a9b0b4 34%, #d5b5ab 62%, #a28787 100%);
+  --muted-on-dark: rgba(255, 255, 255, 0.58);
+  --hover-dark: rgba(255, 255, 255, 0.08);
+  --hover-light: rgba(30, 78, 140, 0.06);
+}

@@ -1,0 +1,36 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}" />
+    <title>{% block title %}FindOpp{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/site.css' %}" />
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    {% block body %}
+      {% block header %}
+        {% include "partials/navbar.html" %}
+      {% endblock %}
+
+      <main class="{% block main_class %}{% endblock %}">
+        {% block content %}{% endblock %}
+      </main>
+
+      {% block footer %}
+        {% include "partials/footer.html" %}
+      {% endblock %}
+    {% endblock %}
+
+    <script src="{% static 'js/site.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

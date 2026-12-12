@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/signin.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/signup.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="si">
+    {% include "partials/auth_hero.html" %}
+    <div class="si-panel">
+      <a class="si-back" href="{% url 'core:home' %}">← Back to FindOpp</a>
+
+      {% if registered %}
+        <section class="si-form" aria-live="polite">
+          <span class="si-eyebrow">Organizer sign up</span>
+          <h1 class="si-title">Thank <em>you.</em></h1>
+          <p class="si-sub">
+            Your account is created. Our team will verify it within 48 hours, and you can sign in once it’s approved.
+          </p>
+          <a class="si-btn su-btnlink" href="{% url 'accounts:login' %}">Go to sign in</a>
+        </section>
+      {% else %}
+        <form class="si-form su-form" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <span class="si-eyebrow">Organizer sign up</span>
+          <h1 class="si-title">Create your<br />organizer <em>account.</em></h1>
+          <p class="si-sub">Share your opportunities with the right people.</p>
+
+          <label class="si-label" for="org">Organization name</label>
+          <input id="org" class="si-input" name="organization_name"
+            value="{{ form_data.organization_name }}" autocomplete="organization" required />
+
+          <div class="su-grid">
+            <div class="su-col">
+              <label class="si-label" for="type">Organization type</label>
+              <select id="type" class="si-input si-select" name="organization_type" required>
+                {% for value, label in organization_types %}
+                  <option value="{{ value }}"
+                    {% if form_data.organization_type == value or not form_data.organization_type and value == "COMPANY" %}selected{% endif %}>
+                    {{ label }}
+                  </option>
+                {% endfor %}
+              </select>
+              <span class="si-hint">University · Company · NGO · Club</span>
+            </div>
+            <div class="su-col">
+              <label class="si-label" for="city">City</label>
+              <input id="city" class="si-input" name="city" value="{{ form_data.city }}"
+                autocomplete="address-level2" required />
+            </div>
+          </div>
+
+          <label class="si-label" for="website">Website</label>
+          <input id="website" class="si-input" type="text" name="website" placeholder="https://"
+            autocomplete="url" value="{{ form_data.website }}" required />
+
+          <label class="si-label" for="email">Work email address</label>
+          <input id="email" class="si-input" type="email" name="email" autocomplete="email"
+            value="{{ form_data.email }}" required />
+
+          <label class="si-label" for="password">Password</label>
+          <input id="password" class="si-input su-tight" type="password" name="password"
+            autocomplete="new-password" minlength="8" pattern="(?=.*[0-9]).{8,}" required />
+          <span class="si-hint su-hintgap">At least 8 characters, including a number.</span>
+
+          <label class="si-label" for="official-document">Official document</label>
+          <label class="su-drop">
+            <span class="su-drop__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1e4e8c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1V19c-2.5-1-6-1-9 1-3-2-6.5-2-9-1V5.5Z" />
+                <path d="M12 6.5V20" />
+              </svg>
+            </span>
+            <span class="su-drop__text">
+              <strong>Upload an official supporting document</strong>
+              <span>PDF, PNG or JPG · 10 MB maximum</span>
+            </span>
+            <input id="official-document" class="su-file" type="file" name="official_document"
+              accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required />
+          </label>
+
+          {% if error %}
+            <div class="si-note si-note--error" role="alert">{{ error }}</div>
+          {% else %}
+            <div class="si-note"><strong>Our team will verify your account within 48 hours.</strong></div>
+          {% endif %}
+
+          <button class="si-btn" type="submit">Create my organizer account</button>
+          <p class="si-foot su-terms">By continuing, you agree to the terms of use and privacy policy.</p>
+          <a class="si-create su-signin" href="{% url 'accounts:login' %}">Already registered? Sign in</a>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,275 @@
+.overview-section {
+  padding-top: 0;
+}
+
+.overview-block {
+  position: relative;
+}
+
+.overview-block--intro {
+  height: 393px;
+}
+
+.overview-block--charts {
+  height: 355px;
+}
+
+.overview-block--activity {
+  height: auto;
+  padding-bottom: 64px;
+}
+
+.overview-greeting {
+  position: absolute;
+  top: 36px;
+  left: 32px;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.overview-headline {
+  position: absolute;
+  top: 80px;
+  left: 32px;
+  color: var(--navy);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 43px;
+}
+
+.overview-headline em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.overview-actions {
+  position: absolute;
+  top: 60px;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 300px;
+}
+
+.overview-actions__button {
+  width: 300px;
+  height: 46px;
+}
+
+.overview-kpis {
+  position: absolute;
+  top: 232px;
+  right: 32px;
+  left: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.kpi-card {
+  position: relative;
+  height: 140px;
+  padding: 20px;
+}
+
+.kpi-card__label {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.kpi-card__value {
+  margin-top: 4px;
+  color: var(--navy);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.kpi-card__note {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 11px;
+}
+
+.kpi-card__note--green {
+  color: var(--green);
+}
+
+.kpi-card__note--amber {
+  color: var(--amber);
+}
+
+.kpi-card__icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.overview-charts {
+  position: absolute;
+  top: 14px;
+  right: 32px;
+  left: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.chart-card {
+  position: relative;
+  height: 320px;
+  padding: 24px;
+}
+
+.chart-card__title {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.chart-card__subtitle {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.bar-chart__bars {
+  position: absolute;
+  bottom: 74px;
+  right: 72px;
+  left: 72px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.bar-chart__item {
+  position: relative;
+  width: 42px;
+}
+
+.bar-chart__bar {
+  display: block;
+  width: 42px;
+  border-radius: 8px;
+}
+
+.bar-chart__value {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bar-chart__label {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.line-chart {
+  position: absolute;
+  top: 112px;
+  left: 24px;
+  width: calc(100% - 48px);
+}
+
+.line-chart__ticks {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 141px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-align: right;
+}
+
+.line-chart__svg {
+  position: absolute;
+  left: 56px;
+  width: calc(100% - 56px);
+  max-width: 442px;
+  height: 141px;
+  overflow: visible;
+}
+
+.line-chart__grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.line-chart__line {
+  fill: none;
+  stroke: var(--royal);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line-chart__labels {
+  position: absolute;
+  top: 149px;
+  left: 56px;
+  display: flex;
+  justify-content: space-between;
+  width: calc(100% - 56px);
+  max-width: 442px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.activity-card {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  height: auto;
+  margin: 15px 32px 0;
+  padding: 24px;
+}
+
+.activity-card__title {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.activity-list {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+}
+
+.activity-row__text {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.activity-row__time {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}

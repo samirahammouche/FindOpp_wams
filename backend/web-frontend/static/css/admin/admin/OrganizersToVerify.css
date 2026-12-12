@@ -1,0 +1,127 @@
+.verify-section {
+  position: relative;
+  height: 783px;
+}
+
+.verify-section__title {
+  position: absolute;
+  top: 55px;
+  right: 32px;
+  left: 32px;
+}
+
+.verify-section__title .page-title__heading {
+  font-size: 36px;
+  line-height: 43px;
+}
+
+.verify-section__title .page-title__subtitle {
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.verify-filters {
+  position: absolute;
+  top: 164px;
+  right: 32px;
+  left: 32px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 240px;
+  gap: 16px;
+}
+
+.verify-cards {
+  position: absolute;
+  top: 246px;
+  right: 32px;
+  left: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.verify-card {
+  position: relative;
+  height: 390px;
+  padding: 24px;
+}
+
+.verify-card__name {
+  position: absolute;
+  top: 110px;
+  left: 24px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.verify-card__type {
+  position: absolute;
+  top: 151px;
+  left: 24px;
+  width: 126px;
+  height: 28px;
+}
+
+.verify-card__meta {
+  position: absolute;
+  top: 189px;
+  left: 24px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.verify-card__email {
+  position: absolute;
+  top: 214px;
+  left: 24px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.verify-card__document {
+  position: absolute;
+  top: 250px;
+  left: 24px;
+  color: var(--royal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.verify-card__document:hover {
+  text-decoration: underline;
+}
+
+.verify-card__actions {
+  position: absolute;
+  top: 318px;
+  right: 24px;
+  left: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.verify-card__button {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 42px;
+}
+
+.verify-empty {
+  position: absolute;
+  top: 246px;
+  right: 32px;
+  left: 32px;
+  height: 390px;
+}
+
+.verify-footnote {
+  position: absolute;
+  top: 686px;
+  left: 32px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}

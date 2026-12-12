@@ -1,0 +1,128 @@
+.accounts-section {
+  position: relative;
+  height: auto;
+  padding-bottom: 67px;
+}
+
+.accounts-section__title {
+  position: absolute;
+  top: 60px;
+  right: 32px;
+  left: 32px;
+}
+
+.accounts-section__title .page-title__heading {
+  font-size: 36px;
+  line-height: 43px;
+}
+
+.accounts-section__title .page-title__subtitle {
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.accounts-filters {
+  position: absolute;
+  top: 165px;
+  right: 32px;
+  left: 32px;
+  display: grid;
+  grid-template-columns: 600px minmax(0, 1fr) 228px;
+  gap: 24px;
+}
+
+.accounts-table {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  height: auto;
+  min-height: 416px;
+  margin: 247px 32px 0;
+  padding: 16px;
+  container-type: inline-size;
+}
+
+.accounts-table__header,
+.accounts-row {
+  display: grid;
+  grid-template-columns: 37.64% 14.76% 15.13% 20.85% 11.62%;
+  align-items: center;
+}
+
+.accounts-table__header {
+  height: 42px;
+  border-radius: 10px;
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.accounts-table__header > span {
+  padding-left: 8px;
+}
+
+.accounts-row {
+  position: relative;
+  height: 64px;
+}
+
+.accounts-row::after {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  left: 4px;
+  height: 1px;
+  background: var(--divider);
+  content: '';
+}
+
+.accounts-row__org {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 56px;
+}
+
+.accounts-row__icon {
+  position: absolute;
+  top: 15px;
+  left: 8px;
+}
+
+.accounts-row__name {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.accounts-row__type,
+.accounts-row__city {
+  padding-left: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.accounts-row__badge-wrapper {
+  padding-left: 8px;
+}
+
+.accounts-row__badge {
+  width: 160px;
+  height: 30px;
+}
+
+@container (max-width: 1000px) {
+  .accounts-table__header,
+  .accounts-row {
+    grid-template-columns: 35% 14% 14% 20% minmax(118px, 1fr);
+  }
+}
+
+.accounts-row__open {
+  margin-left: 8px;
+  width: 110px;
+  height: 34px;
+}

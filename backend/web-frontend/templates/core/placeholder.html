@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title|default:"FindOpp" }}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/event_details.css' %}" />
+{% endblock %}
+
+{% block body_class %}ed{% endblock %}
+
+{% block content %}
+  <section class="site-wrap ed-state">
+    <h1>{{ section_title|default:"FindOpp" }}</h1>
+    <p>{{ section_description|default:"Django Templates foundation is configured." }}</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+      <a href="{% url 'core:home' %}" class="ed-btn ed-btn--primary">Home</a>
+      <a href="{% url 'events:list' %}" class="ed-btn ed-btn--ghost">Events</a>
+      <a href="{% url 'accounts:login' %}" class="ed-btn ed-btn--ghost">Sign In</a>
+      <a href="{% url 'accounts:register' %}" class="ed-btn ed-btn--ghost">Register</a>
+      <a href="{% url 'organizer:overview' %}" class="ed-btn ed-btn--ghost">Organizer</a>
+    </div>
+  </section>
+{% endblock %}

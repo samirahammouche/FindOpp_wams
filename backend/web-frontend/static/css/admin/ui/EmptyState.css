@@ -1,0 +1,9 @@
+.empty-state {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 32px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
