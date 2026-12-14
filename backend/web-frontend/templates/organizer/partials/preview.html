@@ -1,0 +1,44 @@
+{% load organizer_ui %}
+{# "Live preview" next to the form. organizer.js updates it while the organizer types. #}
+<aside class="preview-col">
+  <div class="card preview" data-preview-card>
+    <h3 class="h3">Live preview</h3>
+    <div class="preview__cover" data-preview="cover"></div>
+    <span class="badge badge--{{ values.category }}" data-preview="category"></span>
+    <p class="preview__org">{{ organization.name }}{% if organization.is_verified %} ✓{% endif %}</p>
+    <h4 class="preview__title" data-preview="title"></h4>
+    <p class="muted" data-preview="description"></p>
+    <p class="preview__meta" data-preview="location"></p>
+    <p class="preview__money" data-preview="money"></p>
+    <p class="preview__meta" data-preview="dates"></p>
+    <p class="preview__deadline" data-preview="deadline"></p>
+    <button type="button" class="btn btn--primary btn--block" data-open-dialog>View opportunity →</button>
+  </div>
+  <div class="card info-card">
+    {% doodle "book" "blue" 44 %}
+    <h4 class="h3">Clear, useful, accessible.</h4>
+    <p class="muted small">
+      The preview reflects your category and details. Your publication will be reviewed before it goes live.
+    </p>
+  </div>
+</aside>
+
+{# The full view of the publication, opened by the "View opportunity" button of the preview. #}
+<dialog class="pub-dialog" data-dialog data-public-url="{% if publication and publication.status == 'approved' %}{% url 'events:detail' publication.id %}{% endif %}">
+  <div class="pub-dialog__body">
+    <div class="pub-dialog__cover" data-dialog-field="cover"></div>
+    <span class="badge" data-dialog-field="category"></span>
+    <p class="preview__org">{{ organization.name }}{% if organization.is_verified %} ✓{% endif %}</p>
+    <h2 class="h2" data-dialog-field="title"></h2>
+    <p class="pub-dialog__text" data-dialog-field="description"></p>
+    <p class="preview__meta" data-dialog-field="location"></p>
+    <p class="preview__money" data-dialog-field="money"></p>
+    <p class="preview__meta" data-dialog-field="dates"></p>
+    <p class="preview__deadline" data-dialog-field="deadline"></p>
+    <div class="pub-dialog__actions">
+      <a class="btn btn--primary" data-dialog-field="apply" href="#" target="_blank" rel="noopener noreferrer" hidden>Apply on the organizer's site</a>
+      <a class="btn btn--white" data-dialog-field="public" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the public page</a>
+      <button type="button" class="btn btn--white" data-close-dialog>Close</button>
+    </div>
+  </div>
+</dialog>

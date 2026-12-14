@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static organizer_ui %}
+
+{% block title %}{{ page_title|default:"Organizer space · FindOpp" }}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/organizer.css' %}" />
+{% endblock %}
+
+{% block body_class %}organizer-body{% endblock %}
+
+{# The organizer space has its own layout: no public header or footer (same pattern as the sign-in page). #}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="organizer-root">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="{% url 'organizer:overview' %}" class="sidebar__brand">{% logo "light" 40 %}</a>
+      <span class="sidebar__role">Organizer</span>
+
+      <nav class="sidebar__nav" aria-label="Organizer space">
+        <a href="{% url 'organizer:overview' %}" class="nav-item {% if nav_active == 'overview' %}is-active{% endif %}">
+          {% doodle "overview" "yellow" 30 %} Overview
+        </a>
+        <a href="{% url 'organizer:publications' %}" class="nav-item {% if nav_active == 'publications' %}is-active{% endif %}">
+          {% doodle "book" "blue" 30 %} My publications
+        </a>
+        <a href="{% url 'organizer:publication_create' %}" class="nav-item {% if nav_active == 'create' %}is-active{% endif %}">
+          {% doodle "code" "blue" 30 %} Create a publication
+        </a>
+        <a href="{% url 'organizer:profile' %}" class="nav-item {% if nav_active == 'profile' %}is-active{% endif %}">
+          {% doodle "cap" "lavender" 30 %} Profile
+        </a>
+        <a href="{% url 'organizer:settings' %}" class="nav-item {% if nav_active == 'settings' %}is-active{% endif %}">
+          {% doodle "puzzle" "pink" 30 %} Settings
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="sidebar__actions">
+          <a href="{% url 'core:home' %}" class="sidebar__action">← Back to home page</a>
+          <a href="{% url 'accounts:logout' %}" class="sidebar__action">Log out</a>
+        </div>
+        <div class="org-chip">
+          <span class="org-chip__logo">
+            {% if organization.logo_url %}<img src="{{ organization.logo_url|media }}" alt="" />{% else %}{% doodle "globe" "pink" 36 %}{% endif %}
+          </span>
+          <span>
+            <strong>{{ organization.name }}</strong>
+            <small>Organizer</small>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="backdrop" data-menu-backdrop hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="burger" aria-label="Open the menu" aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+        <a href="{% url 'organizer:overview' %}" class="topbar__logo">{% logo "dark" 32 %}</a>
+        <h1 class="topbar__title">Organizer space</h1>
+        <form class="topbar__search" action="{% url 'organizer:publications' %}" method="get" role="search">
+          {% doodle "book" "blue" 30 %}
+          <input type="search" name="search" placeholder="Search publications…" aria-label="Search publications" value="{{ filters.search|default:'' }}" />
+        </form>
+      </header>
+
+      <div class="content">
+        {% if messages %}
+          <div class="toasts" role="status">
+            {% for message in messages %}
+              <div class="toast toast--{{ message.level_tag }}">
+                {{ message }}
+                <button type="button" class="toast__close" aria-label="Close" data-toast-close>×</button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% block organizer_content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/organizer.js' %}" defer></script>
+{% endblock %}
