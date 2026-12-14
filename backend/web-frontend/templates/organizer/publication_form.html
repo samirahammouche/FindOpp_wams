@@ -1,0 +1,137 @@
+{% extends "organizer/base.html" %}
+{% load organizer_ui %}
+
+{% block organizer_content %}
+<form class="publication-form" method="post" novalidate data-publication-form>
+  {% csrf_token %}
+
+  <header class="page-head page-head--row animate" style="{{ 0|stagger }}">
+    <div>
+      <h2 class="display">{% if publication %}Edit a <em>publication</em>{% else %}Create a <em>publication</em>{% endif %}</h2>
+      <p class="muted">All the details in one place before you submit for review.</p>
+    </div>
+    <span class="status status--{{ status }}">{{ status_label }}</span>
+  </header>
+
+  {% if status == 'rejected' and publication.rejection_reason %}
+    <div class="notice notice--error"><strong>Rejected:</strong> {{ publication.rejection_reason }}</div>
+  {% endif %}
+  {% if errors.general %}<div class="notice notice--error">{{ errors.general }}</div>{% endif %}
+
+  <fieldset class="type-cards">
+    <legend class="sr-only">Type of opportunity</legend>
+    {% for c in categories %}
+      <label class="type-card type-card--{{ c.value }} animate" style="{{ forloop.counter|stagger }}">
+        <input type="radio" name="category" value="{{ c.value }}" {% if values.category == c.value %}checked{% endif %} data-preview-input />
+        {% category_doodle c.value 52 %}
+        <strong>{{ c.label }}</strong>
+        <small class="muted">Select this type</small>
+      </label>
+    {% endfor %}
+  </fieldset>
+
+  <div class="form-grid">
+    <div class="card form-card">
+      <h3 class="h3 form-card__title">Opportunity details</h3>
+
+      <div class="field {% if errors.title %}has-error{% endif %}">
+        <label for="pub-title">Publication title</label>
+        <input type="text" id="pub-title" name="title" maxlength="200" value="{{ values.title }}" data-preview-input />
+        {% if errors.title %}<small class="field__error">{{ errors.title }}</small>{% endif %}
+      </div>
+
+      <div class="field {% if errors.full_description %}has-error{% endif %}">
+        <label for="pub-full_description">Full description</label>
+        <div class="editor">
+          <div class="editor__toolbar">
+            <button type="button" data-format="wrap" data-mark="**"><b>B</b></button>
+            <button type="button" data-format="wrap" data-mark="_"><i>I</i></button>
+            <button type="button" data-format="wrap" data-mark="__"><u>U</u></button>
+            <button type="button" data-format="prefix" data-mark="## ">Heading</button>
+            <button type="button" data-format="prefix" data-mark="• ">List</button>
+            <button type="button" data-format="link">Link</button>
+          </div>
+          <textarea id="pub-full_description" name="full_description" rows="7" data-preview-input>{{ values.full_description }}</textarea>
+        </div>
+        {% if errors.full_description %}<small class="field__error">{{ errors.full_description }}</small>{% endif %}
+      </div>
+
+      <div class="field {% if errors.image_url %}has-error{% endif %}">
+        <label for="pub-image_url">Image URL (optional)</label>
+        <input type="url" id="pub-image_url" name="image_url" placeholder="https://…" value="{{ values.image_url }}" data-preview-input />
+        {% if errors.image_url %}<small class="field__error">{{ errors.image_url }}</small>{% endif %}
+      </div>
+
+      <div class="field-row field-row--location">
+        <div class="field {% if errors.location %}has-error{% endif %}">
+          <label for="pub-location">Location</label>
+          <input type="text" id="pub-location" name="location" placeholder="Alger · Campus" value="{{ values.location }}" data-preview-input />
+          {% if errors.location %}<small class="field__error">{{ errors.location }}</small>{% endif %}
+        </div>
+      </div>
+
+      <div class="field {% if errors.application_link %}has-error{% endif %}">
+        <label for="pub-application_link">External application link</label>
+        <input type="url" id="pub-application_link" name="application_link" placeholder="https://" value="{{ values.application_link }}" data-preview-input />
+        {% if errors.application_link %}<small class="field__error">{{ errors.application_link }}</small>{% endif %}
+      </div>
+
+      <h3 class="h3 form-card__title form-card__title--sep">Funding and dates</h3>
+
+      <div class="field-row field-row--amount">
+        <div class="field {% if errors.amount %}has-error{% endif %}">
+          <label for="pub-amount">Amount</label>
+          <input type="number" id="pub-amount" name="amount" min="0" step="any" placeholder="150000" value="{{ values.amount }}" data-preview-input />
+          {% if errors.amount %}<small class="field__error">{{ errors.amount }}</small>{% endif %}
+        </div>
+        <div class="field {% if errors.currency %}has-error{% endif %}">
+          <label for="pub-currency">Currency</label>
+          <select id="pub-currency" name="currency" data-preview-input>
+            {% for c in currencies %}<option value="{{ c }}" {% if values.currency == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+          </select>
+          {% if errors.currency %}<small class="field__error">{{ errors.currency }}</small>{% endif %}
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field {% if errors.start_date %}has-error{% endif %}">
+          <label for="pub-start_date">Start date</label>
+          <input type="date" id="pub-start_date" name="start_date" value="{{ values.start_date }}" data-preview-input />
+          {% if errors.start_date %}<small class="field__error">{{ errors.start_date }}</small>{% endif %}
+        </div>
+        <div class="field {% if errors.end_date %}has-error{% endif %}">
+          <label for="pub-end_date">End date</label>
+          <input type="date" id="pub-end_date" name="end_date" value="{{ values.end_date }}" data-preview-input />
+          {% if errors.end_date %}<small class="field__error">{{ errors.end_date }}</small>{% endif %}
+        </div>
+      </div>
+
+      <div class="field {% if errors.application_deadline %}has-error{% endif %}">
+        <label for="pub-application_deadline">Application deadline</label>
+        <input type="date" id="pub-application_deadline" name="application_deadline" value="{{ values.application_deadline }}" data-preview-input />
+        {% if errors.application_deadline %}<small class="field__error">{{ errors.application_deadline }}</small>{% endif %}
+      </div>
+    </div>
+
+    {% include "organizer/partials/preview.html" %}
+  </div>
+
+  <div class="form-actions">
+    <p class="muted small">The draft stays private until it is reviewed.</p>
+    <button type="submit" name="action" value="draft" class="btn btn--white">Save draft</button>
+    {% if can_submit %}
+      <button type="submit" name="action" value="submit" class="btn btn--primary">Submit</button>
+    {% else %}
+      <button type="submit" name="action" value="draft" class="btn btn--primary" title="Your changes will be reviewed again">Save and send for review</button>
+    {% endif %}
+  </div>
+
+  <div class="notice notice--lavender">
+    {% doodle "cap" "lavender" 36 %}
+    <div>
+      <strong>One final check before your opportunity goes live.</strong>
+      <p class="muted small">Our team checks every publication for clarity, authenticity and accurate dates.</p>
+    </div>
+  </div>
+</form>
+{% endblock %}

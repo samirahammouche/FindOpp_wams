@@ -513,3 +513,58 @@
 .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 .upload .field__error { display: block; }
 details.setting__panel > summary { width: fit-content; }
+details.setting__panel > summary { width: fit-content; }
+
+
+/* ---------- readability fixes + sidebar actions (added) ---------- */
+/* `.organizer-root a` made every link blue, even on blue buttons / the dark sidebar: restore the intended colours. */
+.organizer-root a.btn--primary,
+.organizer-root a.btn--sidebar { color: var(--white); }
+.organizer-root a.btn--lavender { color: var(--navy); }
+.organizer-root a.nav-item { color: rgba(255, 255, 255, .92); }
+.organizer-root a.nav-item.is-active { color: var(--white); }
+.organizer-root a.tab { color: var(--ink-2); }
+.organizer-root a.tab.is-active { color: var(--white); }
+
+.sidebar__actions { display: grid; gap: 6px; }
+.sidebar__action { display: flex; align-items: center; width: 100%; padding: 10px 12px; border-radius: 14px; border: 0;
+                   background: transparent; font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer;
+                   color: rgba(255, 255, 255, .92); text-align: left; }
+.organizer-root a.sidebar__action { color: rgba(255, 255, 255, .92); }
+.sidebar__action:hover { background: var(--navy-2); text-decoration: none; }
+
+/* `.organizer-root button { color: inherit }` was stronger than the button classes: dark text on blue buttons. */
+.organizer-root .btn--primary { color: var(--white); }
+.organizer-root .btn--lavender { color: var(--navy); }
+.organizer-root .btn--white,
+.organizer-root .btn--ghost { color: var(--blue); }
+.organizer-root .btn--sidebar { color: var(--white); }
+.organizer-root .sidebar__action { color: rgba(255, 255, 255, .92); }
+.organizer-root a.page-btn.is-active { color: var(--white); }
+
+/* The admin page also has a `.chart-card` with `height: 320px`: it was applied here too and cut the white card.
+   Here the card takes the height of its chart (dates included) and a little more room below. */
+.organizer-root .chart-card { height: auto !important; min-height: 0; position: static; padding: 26px 28px 56px !important; overflow: visible; }
+.organizer-root .chart { display: block; }
+
+
+/* =============================================================
+   Django templates version: additions
+   ============================================================= */
+/* The `hidden` attribute must win over the display of buttons, links and the backdrop. */
+.organizer-root [hidden] { display: none !important; }
+
+/* ⋯ menu of a table row: closed until its button is clicked (the JS adds .is-open). */
+.menu:not(.is-open) .menu__list { display: none; }
+.menu__list form { margin: 0; }
+
+/* "View opportunity" pop-up of the publication form. */
+.organizer-root .pub-dialog { margin: auto; border: 0; border-radius: var(--radius); padding: 0; color: var(--ink);
+                              width: min(640px, calc(100% - 32px)); max-height: 90vh; overflow-y: auto;
+                              box-shadow: 0 30px 80px -20px rgba(15, 30, 51, .5); }
+.pub-dialog::backdrop { background: rgba(15, 30, 51, .55); }
+.pub-dialog__body { display: grid; gap: 10px; padding: 28px; }
+.pub-dialog__cover { height: 220px; border-radius: 14px; background: var(--line-2) center/cover; }
+.pub-dialog__text { white-space: pre-wrap; color: var(--ink-2); }
+.pub-dialog__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.pub-dialog .badge { justify-self: start; }

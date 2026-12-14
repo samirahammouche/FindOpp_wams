@@ -1,0 +1,49 @@
+{% extends "organizer/base.html" %}
+{% load organizer_ui %}
+
+{% block organizer_content %}
+  <header class="page-head animate" style="{{ 0|stagger }}">
+    <h2 class="display">My <em>publications</em></h2>
+    <p class="muted">Manage your opportunities, from draft to publication.</p>
+  </header>
+
+  <nav class="tabs" aria-label="Status">
+    {% for tab in tabs %}
+      <a href="{{ tab.href }}" class="tab {% if tab.active %}is-active{% endif %}">{{ tab.label }} · {{ tab.count }}</a>
+    {% endfor %}
+  </nav>
+
+  {# The filters live in the address (?status=...&search=...): the form is a plain GET form. #}
+  <form class="filters" method="get" action="{% url 'organizer:publications' %}">
+    <input type="search" name="search" placeholder="Search publications…" aria-label="Search" value="{{ filters.search }}" />
+    <select name="status" aria-label="Status" data-autosubmit>
+      {% for option in statuses %}
+        <option value="{{ option.value }}" {% if option.value == filters.status %}selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+    <select name="category" aria-label="Category" data-autosubmit>
+      <option value="">Category: all</option>
+      {% for option in categories %}
+        <option value="{{ option.value }}" {% if option.value == filters.category %}selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+    <select name="ordering" aria-label="Order" data-autosubmit>
+      {% for option in orderings %}
+        <option value="{{ option.value }}" {% if option.value == filters.ordering or not filters.ordering and option.value == 'newest' %}selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% include "organizer/partials/publication_table.html" %}
+
+  <footer class="pagination">
+    <span class="muted small">Showing {{ pagination.shown }} of {{ pagination.count }} publication{{ pagination.count|plural }}</span>
+    <div class="pagination__pages">
+      {% if pagination.previous %}<a class="page-btn" href="{{ pagination.previous }}">Previous</a>{% else %}<span class="page-btn is-disabled">Previous</span>{% endif %}
+      {% for n in pagination.numbers %}
+        <a class="page-btn page-btn--num {% if n.active %}is-active{% endif %}" href="{{ n.href }}">{{ n.number }}</a>
+      {% endfor %}
+      {% if pagination.next %}<a class="page-btn" href="{{ pagination.next }}">Next</a>{% else %}<span class="page-btn is-disabled">Next</span>{% endif %}
+    </div>
+  </footer>
+{% endblock %}
