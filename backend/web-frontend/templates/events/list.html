@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Opportunities · FindOpp{% endblock %}
+
+{% block content %}
+<div class="ed-container">
+    <h1>Explore Opportunities</h1>
+
+    {% if status == "error" %}
+        <p>Unable to connect to the events service. Please try again later.</p>
+
+    {% elif events %}
+        <div class="events-list">
+            {% for event in events %}
+                <article>
+                    <h2>
+                        <a href="{% url 'events:detail' event.id %}">
+                            {{ event.titre }}
+                        </a>
+                    </h2>
+
+                    {% if event.categorie %}
+                        <p>{{ event.categorie.nom }}</p>
+                    {% endif %}
+
+                    <p>{{ event.description|truncatewords:25 }}</p>
+                </article>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <p>No opportunities available at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

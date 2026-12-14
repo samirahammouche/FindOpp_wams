@@ -1,0 +1,380 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title|default:"Opportunity Details · FindOpp" }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/event_details.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="ed">
+
+    {% if status == "missing" %}
+        <section class="ed-state">
+            <h1>Opportunity not found</h1>
+            <p>This opportunity may have been removed or is no longer available.</p>
+            <a href="{% url 'events:list' %}" class="ed-btn ed-btn--primary">
+                Browse opportunities
+            </a>
+        </section>
+
+    {% elif status == "error" %}
+        <section class="ed-state">
+            <h1>Something went wrong</h1>
+            <p>We couldn't load this opportunity. Please try again later.</p>
+            <a href="{% url 'events:list' %}" class="ed-btn ed-btn--primary">
+                Back to opportunities
+            </a>
+        </section>
+
+    {% else %}
+
+        <div class="ed-container">
+
+            <!-- Breadcrumb -->
+            <nav class="ed-crumbs" aria-label="Breadcrumb">
+                <a href="{% url 'core:home' %}">Home</a>
+                ›
+                <a href="{% url 'events:list' %}">Opportunities</a>
+                ›
+                {% if event.categorie %}
+                    <span>{{ event.categorie.nom }}</span>
+                    ›
+                {% endif %}
+                <span>{{ event.titre }}</span>
+            </nav>
+
+            <a href="{% url 'events:list' %}" class="ed-back">
+                ← Back to opportunities
+            </a>
+
+            <!-- Hero -->
+            <section class="ed-hero">
+
+                <div>
+                    {% if event.categorie %}
+                        <span class="ed-badge">
+                            {{ event.categorie.nom }}
+                        </span>
+                    {% endif %}
+
+                    <h1 class="ed-title">
+                        {{ event.titre }}
+                    </h1>
+
+                    {% if event.description %}
+                        <p class="ed-lead">
+                            {{ event.description }}
+                        </p>
+                    {% endif %}
+
+                    <ul class="ed-pills">
+
+                        {% if event.lieu %}
+                            <li>
+                                <span aria-hidden="true">⌖</span>
+                                {{ event.lieu }}
+                            </li>
+                        {% endif %}
+
+                        {% if prize %}
+                            <li class="ed-pill--money">
+                                <span aria-hidden="true">prize test</span>
+                                {{ prize }}
+                            </li>
+                        {% endif %}
+
+                        {% if event_dates %}
+                            <li>
+                                <span aria-hidden="true">▦</span>
+                                {{ event_dates }}
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </div>
+
+                <figure class="ed-hero__image">
+                    {% if event.image %}
+                        <img src="{{ event.image }}" alt="{{ event.titre }}">
+                    {% else %}
+                        <div class="ed-hero__placeholder"></div>
+                    {% endif %}
+                </figure>
+
+            </section>
+
+            <!-- Main layout -->
+            <div class="ed-layout">
+
+                <!-- Left content -->
+                <div>
+
+                    <!-- About -->
+                    <section class="ed-section">
+                        <h2>About this opportunity</h2>
+
+                        {% if event.description %}
+                            <p>{{ event.description|linebreaksbr }}</p>
+                        {% else %}
+                            <p>No description is available.</p>
+                        {% endif %}
+                    </section>
+
+                    <!-- How to apply -->
+                    <section class="ed-section">
+                        <h2>How to apply</h2>
+
+                        <ol class="ed-steps">
+
+                            <li>
+                                <span>01</span>
+                                <div>
+                                    <h3>Review the opportunity</h3>
+                                    <p>
+                                        Read the description and requirements
+                                        carefully before applying.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span>02</span>
+                                <div>
+                                    <h3>Prepare your application</h3>
+                                    <p>
+                                        Gather the documents and information
+                                        requested by the organizer.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span>03</span>
+                                <div>
+                                    <h3>Submit your application</h3>
+                                    {% if date_limite_display %}
+                                        <p>
+                                            Make sure to apply before
+                                            {{ date_limite_display }}.
+                                        </p>
+                                    {% else %}
+                                        <p>
+                                            Follow the organizer's instructions
+                                            to submit your application.
+                                        </p>
+                                    {% endif %}
+                                </div>
+                            </li>
+
+                        </ol>
+                    </section>
+
+                    <!-- Key dates -->
+                    {% if key_dates %}
+                        <section class="ed-section">
+                            <h2>Key dates</h2>
+
+                            <ul class="ed-dates">
+                                {% for item in key_dates %}
+                                    <li>
+                                        <small>{{ item.label }}</small>
+                                        <strong>{{ item.value }}</strong>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% endif %}
+
+                    <!-- Similar opportunities -->
+                    {% if similar %}
+                        <section class="ed-section">
+
+                            <h2>Similar opportunities</h2>
+
+                            <div class="ed-cards">
+
+                                {% for item in similar %}
+                                    <a
+                                        href="{% url 'events:detail' item.id %}"
+                                        class="ed-card"
+                                    >
+
+                                        <div class="ed-card__img">
+                                            {% if item.image %}
+                                                <img
+                                                    src="{{ item.image }}"
+                                                    alt="{{ item.titre }}"
+                                                    loading="lazy"
+                                                >
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="ed-card__body">
+
+                                            {% if item.categorie %}
+                                                <small>
+                                                    {{ item.categorie.nom }}
+                                                </small>
+                                            {% endif %}
+
+                                            <h3>{{ item.titre }}</h3>
+
+                                            {% if item.dateLimite %}
+                                                <small>
+                                                    Deadline: {{ item.dateLimite }}
+                                                </small>
+                                            {% endif %}
+
+                                            <strong>View opportunity →</strong>
+
+                                        </div>
+                                    </a>
+                                {% endfor %}
+
+                            </div>
+                        </section>
+                    {% endif %}
+
+                </div>
+
+                <!-- Application sidebar -->
+                <aside class="ed-side">
+
+                    <div class="ed-box">
+
+                        <span class="ed-eyebrow">
+                            {% if closed %}
+                                APPLICATIONS CLOSED
+                            {% else %}
+                                APPLICATION DEADLINE
+                            {% endif %}
+                        </span>
+
+                        {% if days_label %}
+                            <strong class="ed-days {% if closed %}is-closed{% endif %}">
+                                {{ days_label }}
+                            </strong>
+                        {% endif %}
+
+                        {% if date_limite_long %}
+                            <p class="ed-deadline">
+                                {{ date_limite_long }}
+                            </p>
+                        {% endif %}
+
+                        <p class="ed-open">
+                            <span class="ed-dot {% if closed %}is-closed{% endif %}"></span>
+                            {% if closed %}
+                                Applications closed
+                            {% else %}
+                                Applications open
+                            {% endif %}
+                        </p>
+
+                        {% if apply_url and not closed %}
+                            <a
+                                href="{{ apply_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ed-btn ed-btn--primary ed-btn--block"
+                            >
+                                Apply now ↗
+                            </a>
+                        {% else %}
+                            <button
+                                type="button"
+                                class="ed-btn ed-btn--primary ed-btn--block"
+                                disabled
+                            >
+                                {% if closed %}
+                                    Applications closed
+                                {% else %}
+                                    Apply link coming soon
+                                {% endif %}
+                            </button>
+                        {% endif %}
+
+                        <div class="ed-actions">
+
+                            <button
+                                type="button"
+                                class="ed-btn ed-btn--ghost"
+                                id="save-event"
+                                data-event-id="{{ event.id }}"
+                            >
+                                ♡ Save
+                            </button>
+
+                            <button
+                                type="button"
+                                class="ed-btn ed-btn--ghost"
+                                id="share-event"
+                            >
+                                ↗ Share
+                            </button>
+
+                        </div>
+
+                        <p class="ed-note">
+                            You will apply on the organizer's own website.
+                            FindOpp does not handle applications.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile sticky application bar -->
+        <div class="ed-sticky">
+
+            <div>
+                {% if days_label %}
+                    <strong>{{ days_label }}</strong>
+                {% endif %}
+
+                {% if date_limite_display %}
+                    <small>Deadline: {{ date_limite_display }}</small>
+                {% endif %}
+            </div>
+
+            {% if apply_url and not closed %}
+                <a
+                    href="{{ apply_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ed-btn ed-btn--primary"
+                >
+                    Apply now
+                </a>
+            {% else %}
+                <button
+                    type="button"
+                    class="ed-btn ed-btn--primary"
+                    disabled
+                >
+                    {% if closed %}Closed{% else %}Coming soon{% endif %}
+                </button>
+            {% endif %}
+
+        </div>
+
+        <!-- Toast -->
+        <div class="ed-toast" id="event-toast" role="status" aria-live="polite"></div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/event_details.js' %}" defer></script>
+{% endblock %}

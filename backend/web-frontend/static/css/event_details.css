@@ -123,3 +123,175 @@
 
 .ed-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
 .ed-card__open { color: var(--green); font-weight: 600; font-size: 14px; }
+
+/* =====================================================
+   Django Event Details - Layout Corrections
+   ===================================================== */
+
+/* Main event page */
+.ed {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+/* Dedicated container */
+.ed-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 56px;
+    box-sizing: border-box;
+}
+
+/* Breadcrumb and back link */
+.ed-crumbs {
+    padding-top: 28px;
+    line-height: 1.6;
+}
+
+.ed-back {
+    margin-bottom: 12px;
+}
+
+/* Hero layout */
+.ed-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: center;
+    padding: 40px 0 64px;
+}
+
+.ed-hero > div {
+    min-width: 0;
+}
+
+.ed-title {
+    overflow-wrap: anywhere;
+}
+
+.ed-lead {
+    max-width: 680px;
+}
+
+/* Hero image */
+.ed-hero__image {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.ed-hero__image img,
+.ed-hero__placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
+
+/* Metadata pills */
+.ed-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.ed-pills li:empty {
+    display: none;
+}
+.ed-pills li:not(:has(img, svg, span, strong, b, em, i, time)):not(:has-text) { display: none; }
+
+/* Main content and sidebar */
+.ed-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 48px;
+}
+
+.ed-layout > div {
+    min-width: 0;
+}
+
+.ed-side {
+    min-width: 0;
+}
+
+/* Similar opportunities */
+.ed-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ed-card {
+    min-width: 0;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .ed-container {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .ed-hero {
+        gap: 28px;
+    }
+
+    .ed-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 28px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .ed-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .ed-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 0 40px;
+    }
+
+    .ed-hero__image {
+        width: 100%;
+    }
+
+    .ed-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ed-side {
+        order: -1;
+        margin-bottom: 24px;
+    }
+
+    .ed-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .ed-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .ed-title {
+        font-size: 34px;
+    }
+
+    .ed-hero__image img,
+    .ed-hero__placeholder {
+        border-radius: 14px;
+    }
+}.ed-sticky {
+    display: none !important;
+}
