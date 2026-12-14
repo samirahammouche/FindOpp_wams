@@ -80,11 +80,11 @@
                             </li>
                         {% endif %}
 
-                        {% if prize %}
-                            <li class="ed-pill--money">
-                                <span aria-hidden="true">prize test</span>
-                                {{ prize }}
-                            </li>
+                        {% if prize and prize.strip %}
+                         <li class="ed-pill--money">
+                           <span aria-hidden="true">🏆</span>
+                           {{ prize }}
+                         </li>
                         {% endif %}
 
                         {% if event_dates %}
@@ -367,7 +367,7 @@
         </div>
 
         <!-- Toast -->
-        <div class="ed-toast" id="event-toast" role="status" aria-live="polite"></div>
+        <div class="ed-toast" id="event-toast" role="status" aria-live="polite" hidden></div>
 
     {% endif %}
 

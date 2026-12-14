@@ -71,8 +71,8 @@
 .ed-toast { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 30; }
 
 /* Mobile sticky bar: hidden on desktop */
-.ed-sticky { display: none; }
-
+.ed-toast[hidden] { display: none; }
+.ed-toast:empty { display: none; }
 @media (max-width: 900px) {
   .ed-hero { grid-template-columns: 1fr; gap: 24px; }
   .ed-layout { grid-template-columns: 1fr; gap: 0; }
@@ -295,3 +295,4 @@
 }.ed-sticky {
     display: none !important;
 }
+
