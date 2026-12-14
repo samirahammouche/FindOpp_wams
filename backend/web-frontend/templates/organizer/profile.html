@@ -1,0 +1,43 @@
+{% extends "organizer/base.html" %}
+{% load organizer_ui %}
+
+{% block organizer_content %}
+  <header class="page-head page-head--row animate" style="{{ 0|stagger }}">
+    <div>
+      <h2 class="display">Organization <em>profile</em></h2>
+      <p class="muted">Your organization’s public identity on FindOpp.</p>
+    </div>
+    <a href="{% url 'organizer:profile_edit' %}" class="btn btn--primary">Edit profile</a>
+  </header>
+
+  <article class="card profile animate" style="{{ 1|stagger }}">
+    <div class="profile__cover" {% if profile.cover_image_url %}style="background-image: url('{{ profile.cover_image_url|media }}')"{% endif %}></div>
+    <div class="profile__body">
+      <div class="profile__identity">
+        <div class="profile__logo">
+          {% if profile.logo_url %}<img src="{{ profile.logo_url|media }}" alt="Logo of {{ profile.name }}" />{% else %}{% doodle "puzzle" "pink" 64 %}{% endif %}
+        </div>
+        <div class="profile__head">
+          <div>
+            <h3 class="h2">{{ profile.name }}</h3>
+            <p class="muted small">{{ profile.org_type_label }} · {{ profile.city }}</p>
+          </div>
+          {% if profile.verification_status == 'verified' %}
+            <span class="status status--approved">✓ Verified</span>
+          {% elif profile.verification_status == 'rejected' %}
+            <span class="status status--rejected">Verification refused</span>
+          {% else %}
+            <span class="status status--pending">Verification pending</span>
+          {% endif %}
+        </div>
+      </div>
+      <p class="profile__text" style="white-space: pre-line">{% if profile.description %}{{ profile.description }}{% else %}Add a description so students know who you are.{% endif %}</p>
+      <ul class="profile__links">
+        {% if profile.website %}<li><a href="{{ profile.website }}" target="_blank" rel="noopener noreferrer">{{ profile.website }} ↗</a></li>{% endif %}
+        <li><a href="mailto:{{ profile.contact_email }}">{{ profile.contact_email }}</a></li>
+        {% if profile.linkedin %}<li><a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>{% endif %}
+        {% if profile.instagram %}<li><a href="{{ profile.instagram }}" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>{% endif %}
+      </ul>
+    </div>
+  </article>
+{% endblock %}

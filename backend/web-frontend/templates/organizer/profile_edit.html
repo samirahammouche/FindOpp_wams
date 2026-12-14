@@ -1,0 +1,78 @@
+{% extends "organizer/base.html" %}
+{% load organizer_ui %}
+
+{% block organizer_content %}
+  <header class="page-head animate" style="{{ 0|stagger }}">
+    <h2 class="display">Edit your <em>profile</em></h2>
+    <p class="muted">These details come from your account creation. Keep them up to date.</p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="card form-card form-card--narrow animate" style="{{ 1|stagger }}" novalidate>
+    {% csrf_token %}
+    {% if errors.general %}<div class="notice notice--error">{{ errors.general }}</div>{% endif %}
+
+    <div class="field-row">
+      <div class="field {% if errors.name %}has-error{% endif %}">
+        <label for="name">Organization name</label>
+        <input type="text" id="name" name="name" maxlength="150" value="{{ values.name }}" />
+        {% if errors.name %}<small class="field__error">{{ errors.name }}</small>{% endif %}
+      </div>
+      <div class="field {% if errors.org_type %}has-error{% endif %}">
+        <label for="org_type">Type</label>
+        <select id="org_type" name="org_type">
+          {% for t in org_types %}<option value="{{ t.value }}" {% if values.org_type == t.value %}selected{% endif %}>{{ t.label }}</option>{% endfor %}
+        </select>
+        {% if errors.org_type %}<small class="field__error">{{ errors.org_type }}</small>{% endif %}
+      </div>
+    </div>
+
+    <div class="field {% if errors.city %}has-error{% endif %}">
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" maxlength="100" value="{{ values.city }}" />
+      {% if errors.city %}<small class="field__error">{{ errors.city }}</small>{% endif %}
+    </div>
+
+    <div class="field {% if errors.description %}has-error{% endif %}">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4">{{ values.description }}</textarea>
+      {% if errors.description %}<small class="field__error">{{ errors.description }}</small>{% endif %}
+    </div>
+
+    <div class="field {% if errors.website %}has-error{% endif %}">
+      <label for="website">Website</label>
+      <input type="url" id="website" name="website" value="{{ values.website }}" />
+      {% if errors.website %}<small class="field__error">{{ errors.website }}</small>{% endif %}
+    </div>
+
+    <div class="field-row">
+      <div class="field {% if errors.linkedin %}has-error{% endif %}">
+        <label for="linkedin">LinkedIn</label>
+        <input type="url" id="linkedin" name="linkedin" value="{{ values.linkedin }}" />
+        {% if errors.linkedin %}<small class="field__error">{{ errors.linkedin }}</small>{% endif %}
+      </div>
+      <div class="field {% if errors.instagram %}has-error{% endif %}">
+        <label for="instagram">Instagram</label>
+        <input type="url" id="instagram" name="instagram" value="{{ values.instagram }}" />
+        {% if errors.instagram %}<small class="field__error">{{ errors.instagram }}</small>{% endif %}
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field {% if errors.logo %}has-error{% endif %}">
+        <label for="logo">Logo</label>
+        <input id="logo" type="file" name="logo" accept="image/png,image/jpeg,image/webp" />
+        {% if errors.logo %}<small class="field__error">{{ errors.logo }}</small>{% endif %}
+      </div>
+      <div class="field {% if errors.cover_image %}has-error{% endif %}">
+        <label for="cover_image">Cover image</label>
+        <input id="cover_image" type="file" name="cover_image" accept="image/png,image/jpeg,image/webp" />
+        {% if errors.cover_image %}<small class="field__error">{{ errors.cover_image }}</small>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions form-actions--inline">
+      <a href="{% url 'organizer:profile' %}" class="btn btn--white">Cancel</a>
+      <button type="submit" class="btn btn--primary">Save profile</button>
+    </div>
+  </form>
+{% endblock %}

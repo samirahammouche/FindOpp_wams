@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title|default:"FindOpp" }}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/organizer.css' %}" />
+{% endblock %}
+
+{# Shown when a service of FindOpp cannot be reached, or the organizer profile does not exist. #}
+{% block body %}
+<div class="organizer-root">
+  <div class="page-center">
+    <div class="card center-card">
+      <h2 class="h2">{{ error_title }}</h2>
+      <p class="muted">{{ error_text }}</p>
+      <a href="{{ request.get_full_path }}" class="btn btn--primary">Try again</a>
+      <a href="{% url 'core:home' %}" class="btn btn--white">Back to the home page</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

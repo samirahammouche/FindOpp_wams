@@ -1,0 +1,75 @@
+{% extends "organizer/base.html" %}
+{% load organizer_ui %}
+
+{% block organizer_content %}
+  <section class="hero-banner animate" style="{{ 0|stagger }}">
+    <div>
+      <p class="eyebrow eyebrow--light">Overview</p>
+      <h2 class="hero-banner__title">Hello, {{ dashboard.organization.name }} <span class="wave">👋</span></h2>
+      <p class="hero-banner__text">Your next projects start here.</p>
+    </div>
+    <a href="{% url 'organizer:publication_create' %}" class="btn btn--lavender">{% icon "plus" %} New publication</a>
+  </section>
+
+  <section class="kpis">
+    <article class="kpi animate" style="{{ 1|stagger }}">
+      <header><span>Live publications</span>{% doodle "book" "blue" 44 %}</header>
+      <strong class="kpi__value" data-count="{{ kpis.live_publications }}">{{ kpis.live_publications|spaced }}</strong>
+      <p class="kpi__note kpi__note--good">{{ kpis.new_live_this_month }} new this month</p>
+    </article>
+    <article class="kpi animate" style="{{ 2|stagger }}">
+      <header><span>Total views</span>{% doodle "globe" "pink" 44 %}</header>
+      <strong class="kpi__value" data-count="{{ kpis.total_views }}">{{ kpis.total_views|spaced }}</strong>
+      <p class="kpi__note {% if dashboard.views_tone %}kpi__note--{{ dashboard.views_tone }}{% endif %}">{{ dashboard.views_note }}</p>
+    </article>
+    <article class="kpi animate" style="{{ 3|stagger }}">
+      <header><span>Saves</span>{% doodle "medal" "mint" 44 %}</header>
+      <strong class="kpi__value" data-count="{{ kpis.saves }}">{{ kpis.saves|spaced }}</strong>
+      <p class="kpi__note kpi__note--good">+{{ kpis.saves_this_month|spaced }} this month</p>
+    </article>
+    <article class="kpi animate" style="{{ 4|stagger }}">
+      <header><span>Pending publications</span>{% doodle "calendar" "yellow" 44 %}</header>
+      <strong class="kpi__value" data-count="{{ kpis.pending_publications }}">{{ kpis.pending_publications|spaced }}</strong>
+      <p class="kpi__note kpi__note--warn">Under review</p>
+    </article>
+  </section>
+
+  <section class="card chart-card animate" style="{{ 5|stagger }}">
+    <h3 class="h3">Views over 30 days</h3>
+    {% if chart %}
+      <p class="muted small">{{ chart.period }}</p>
+      <svg class="chart" viewBox="{{ chart.view_box }}" role="img" aria-label="{{ chart.total }} views over 30 days">
+        <defs>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1E4E8C" stop-opacity=".16" />
+            <stop offset="1" stop-color="#1E4E8C" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        {% for tick in chart.ticks %}
+          <g>
+            <line x1="0" x2="{{ chart.width }}" y1="{{ tick.y }}" y2="{{ tick.y }}" class="chart__grid" />
+            <text x="-14" y="{{ tick.y }}" class="chart__label" text-anchor="end" dominant-baseline="middle">{{ tick.value }}</text>
+          </g>
+        {% endfor %}
+        <polygon points="{{ chart.area }}" fill="url(#area)" class="chart__area" />
+        <polyline points="{{ chart.line }}" class="chart__line" pathLength="1" />
+        {% for label in chart.labels %}
+          <text x="{{ label.x }}" y="{{ chart.label_y }}" class="chart__label" text-anchor="middle">{{ label.text }}</text>
+        {% endfor %}
+      </svg>
+    {% else %}
+      <p class="empty">No views yet. They will appear here once your publications are online.</p>
+    {% endif %}
+  </section>
+
+  <section class="section animate" style="{{ 6|stagger }}">
+    <header class="section__head">
+      <div>
+        <h2 class="display">My <em>publications</em></h2>
+        <p class="muted">Manage your opportunities, from draft to publication.</p>
+      </div>
+      <a href="{% url 'organizer:publications' %}" class="btn btn--ghost">See all {{ latest.count }} {% icon "arrow" %}</a>
+    </header>
+    {% include "organizer/partials/publication_table.html" %}
+  </section>
+{% endblock %}

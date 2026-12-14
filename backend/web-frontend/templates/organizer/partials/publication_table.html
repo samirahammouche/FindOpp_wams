@@ -1,0 +1,59 @@
+{% load organizer_ui %}
+{# The table of publications (Overview and "My publications"). Needs: publications, next_url #}
+{% if not publications %}
+  <div class="card table-card">
+    <div class="empty">
+      {% doodle "book" "blue" 56 %}
+      <p>
+        <strong>No publications here yet.</strong><br />
+        Create your first opportunity in a few minutes.
+      </p>
+      <a href="{% url 'organizer:publication_create' %}" class="btn btn--primary">{% icon "plus" %} New publication</a>
+    </div>
+  </div>
+{% else %}
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Publication</th><th>Category</th><th>Status</th><th>Deadline</th><th>Views</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in publications %}
+          <tr class="animate" style="{{ forloop.counter0|stagger }}">
+            <td data-label="Publication">
+              <a href="{% url 'organizer:publication_edit' p.id %}" class="table__title">{{ p.title }}</a>
+            </td>
+            <td data-label="Category"><span class="badge badge--{{ p.category|default:'hackathon' }}">{{ p.category_label }}</span></td>
+            <td data-label="Status"><span class="status status--{{ p.status }}">{{ p.status_label }}</span></td>
+            <td data-label="Deadline" class="muted">{{ p.deadline_display }}</td>
+            <td data-label="Views"><strong>—</strong></td>
+            <td data-label="Actions" class="table__actions">
+              {% if p.status != 'expired' %}<a href="{% url 'organizer:publication_edit' p.id %}">Edit</a> ·{% endif %}
+              <div class="menu" data-menu>
+                <button type="button" class="menu__toggle" aria-label="More actions" aria-expanded="false" data-menu-button>⋯</button>
+                <div class="menu__list">
+                  {% if p.status == 'draft' or p.status == 'rejected' %}
+                    <form method="post" action="{% url 'organizer:publication_submit' p.id %}">
+                      {% csrf_token %}<input type="hidden" name="next" value="{{ next_url }}" />
+                      <button type="submit">Submit for review</button>
+                    </form>
+                  {% endif %}
+                  <form method="post" action="{% url 'organizer:publication_duplicate' p.id %}">
+                    {% csrf_token %}<input type="hidden" name="next" value="{{ next_url }}" />
+                    <button type="submit">Duplicate</button>
+                  </form>
+                  <form method="post" action="{% url 'organizer:publication_delete' p.id %}" data-confirm="Delete “{{ p.title }}”? This cannot be undone.">
+                    {% csrf_token %}<input type="hidden" name="next" value="{{ next_url }}" />
+                    <button type="submit" class="danger">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
