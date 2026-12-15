@@ -103,7 +103,7 @@ def login_view(request):
                         if str(user['role']).upper() == 'ORGANIZER':
                             return redirect('organizer:overview')
                         if str(user['role']).upper() == 'ADMIN':
-                            return redirect('/django-admin/')
+                            return redirect('dashboard:index')
                         return redirect('core:home')
             except requests.RequestException:
                 logger.exception('Could not reach the authentication service during sign in.')
