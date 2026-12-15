@@ -7,4 +7,7 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('events/', include('events.urls')),
     path('organizer/', include('organizer.urls')),
+    path('organizer/', include('organizer.urls')),
+    path('dashboard/', include('dashboard.urls')),
+
 ]

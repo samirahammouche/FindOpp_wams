@@ -1,0 +1,461 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/admin/variables.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin-base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/AdminLayout.css' %}" />
+
+  {# ui #}
+  <link rel="stylesheet" href="{% static 'css/admin/ui/Badge.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/Button.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/EmptyState.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/Icon.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/Input.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/Modal.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/PageTitle.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/ui/Photo.css' %}" />
+
+  {# sections #}
+  <link rel="stylesheet" href="{% static 'css/admin/admin/Overview.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/OrganizersToVerify.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/PublicationsToReview.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/AllPublications.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/OrganizerAccounts.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/Reports.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/Categories.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/admin/admin/ModerationSettings.css' %}" />
+</head>
+<body>
+  {% include "admin/_sprite.html" %}
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">
+        <img src="{% static 'images/logo.svg' %}" alt="FindOpp" style="width:133px;height:43px;filter:brightness(0) invert(1);" />
+      </div>
+      <span class="sidebar-pill">Admin</span>
+
+      <nav class="sidebar-nav" aria-label="Administration sections">
+        {% for item in nav_items %}
+        <a href="#{{ item.id }}" class="sidebar-nav__item{% if forloop.first %} sidebar-nav__item--active{% endif %}" style="top: {{ item.top }}px;" data-section="{{ item.id }}">
+          {% include "admin/_blob.html" with icon=item.icon color=item.blob size=25 icon_size=14 on_dark=True tone="white" %}
+          <span class="sidebar-nav__label">{{ item.label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+
+      <div class="sidebar-profile">
+        <span class="sidebar-avatar" aria-hidden="true">{{ user_initial }}</span>
+        <div class="sidebar-profile__text">
+          <strong>{{ user_name }}</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+
+      <button type="button" class="sidebar-signout" id="signoutBtn">Sign out</button>
+    </aside>
+
+    <div class="admin-content">
+      <header class="admin-topbar">
+        <h1 class="admin-topbar__title">Administration</h1>
+        <div class="ui-search ui-search--topbar">
+          {% include "admin/_icon.html" with name="search" size=18 tone="secondary" class_name="ui-search__icon" %}
+          <input class="ui-search__input" id="globalSearch" type="search" placeholder="Search publications, organizers..." aria-label="Search publications and organizers" />
+        </div>
+      </header>
+
+      <main>
+        <!-- OVERVIEW -->
+        {% for m in messages %}<p role="alert">{{ m }}</p>{% endfor %}
+        <section id="overview" class="admin-section overview-section" aria-labelledby="overview-heading">
+          <div class="overview-block overview-block--intro">
+            <p class="overview-greeting">Hello, {{ user_name }} 👋</p>
+            <h1 id="overview-heading" class="overview-headline">Here's what needs your<br />attention <em>today</em></h1>
+            <div class="overview-actions">
+              <button type="button" class="ui-button ui-button--outline overview-actions__button" data-scroll-to="verify-organizers">Verify organizers</button>
+              <button type="button" class="ui-button ui-button--primary overview-actions__button" data-scroll-to="review-publications">Review publications</button>
+            </div>
+            <div class="overview-kpis">
+              {% for kpi in kpis %}
+              <article class="kpi-card admin-card">
+                <p class="kpi-card__label">{{ kpi.label }}</p>
+                <p class="kpi-card__value" {% if forloop.counter == 1 %}id="kpiLive"{% elif forloop.counter == 2 %}id="kpiPendingPubs"{% elif forloop.counter == 3 %}id="kpiVerified"{% elif forloop.counter == 4 %}id="kpiPendingOrgs"{% endif %}>{{ kpi.value }}</p>
+                <p class="kpi-card__note kpi-card__note--{{ kpi.tone }}">{{ kpi.note }}</p>
+                {% include "admin/_blob.html" with icon=kpi.icon color=kpi.blob size=32 icon_size=17 class_name="kpi-card__icon" %}
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="overview-block overview-block--charts">
+            <div class="overview-charts">
+              <article class="chart-card admin-card">
+                <h2 class="chart-card__title">Publications by category</h2>
+                <p class="chart-card__subtitle">{{ metrics.live_publications }} live opportunities</p>
+                <div class="bar-chart" role="img" aria-label="Publications by category">
+                  <div class="bar-chart__bars">
+                    {% for bar in bars %}
+                    <div class="bar-chart__item">
+                      <span class="bar-chart__value" style="color: {{ bar.color }};">{{ bar.value }}</span>
+                      <span class="bar-chart__bar" style="height: {{ bar.height }}px; background: {{ bar.color }};"></span>
+                      <span class="bar-chart__label">{{ bar.label }}</span>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </article>
+
+              <article class="chart-card admin-card">
+                <h2 class="chart-card__title">New publications per week</h2>
+                <p class="chart-card__subtitle">{{ metrics.weekly_last }} new publications this week</p>
+                <div class="line-chart" role="img" aria-label="Weekly publications">
+                  <div class="line-chart__ticks" aria-hidden="true">
+                    <span>30</span><span>20</span><span>10</span><span>0</span>
+                  </div>
+                  <svg class="line-chart__svg" viewBox="0 0 442 141" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="line-chart__grid" x1="0" y1="0" x2="442" y2="0" />
+                    <line class="line-chart__grid" x1="0" y1="47" x2="442" y2="47" />
+                    <line class="line-chart__grid" x1="0" y1="94" x2="442" y2="94" />
+                    <line class="line-chart__grid" x1="0" y1="141" x2="442" y2="141" />
+                    <polyline class="line-chart__line" points="{{ metrics.weekly_points }}" />
+                  </svg>
+                  <div class="line-chart__labels">
+                    <span>W42</span><span>W43</span><span>W44</span><span>W45</span><span>W46</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="overview-block overview-block--activity">
+            <div class="activity-card admin-card">
+              <h2 class="activity-card__title">Recent activity</h2>
+              <ul class="activity-list" id="activityList">
+                {% for item in activity %}
+                <li class="activity-row">
+                  {% include "admin/_blob.html" with icon=item.icon color=item.blob size=24 icon_size=13 %}
+                  <p class="activity-row__text">{{ item.text }}</p>
+                  <time class="activity-row__time">{{ item.time }}</time>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORGANIZERS TO VERIFY -->
+        <section id="verify-organizers" class="admin-section verify-section" aria-labelledby="verify-heading">
+          <div class="page-title verify-section__title">
+            <h2 class="page-title__heading">Organizers to <span class="page-title__italic">verify</span></h2>
+            <p class="page-title__subtitle">Review the profile and supporting document before approving an account.</p>
+          </div>
+          <span id="verify-heading" class="visually-hidden">Organizers to verify</span>
+
+          <div class="verify-filters">
+            <label class="ui-select ui-field">
+              <span class="visually-hidden">Filter organizers by type</span>
+              <select class="ui-select__control" id="orgTypeFilter">
+                <option value="all">Type: all</option>
+                <option value="Company">Company</option>
+                <option value="NGO">NGO</option>
+                <option value="Club">Club</option>
+              </select>
+              <svg class="ui-icon ui-icon--secondary ui-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </label>
+            <div class="ui-search ui-field">
+              {% include "admin/_icon.html" with name="search" size=18 tone="secondary" class_name="ui-search__icon" %}
+              <input class="ui-search__input" id="orgSearch" type="search" placeholder="Search organizers..." aria-label="Search organizers" />
+            </div>
+            <label class="ui-select ui-field">
+              <span class="visually-hidden">Sort organizers</span>
+              <select class="ui-select__control" id="orgSort">
+                <option value="recent">Most recent</option>
+                <option value="oldest">Oldest</option>
+                <option value="name">Name A-Z</option>
+              </select>
+              <svg class="ui-icon ui-icon--secondary ui-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </label>
+          </div>
+
+          <div class="verify-cards" id="verifyCards">
+            {% for organizer in pending_organizers %}
+            <article class="verify-card admin-card" data-org-id="{{ organizer.id }}" data-name="{{ organizer.name|lower }}" data-type="{{ organizer.type }}" data-city="{{ organizer.city|lower }}" data-email="{{ organizer.email|lower }}">
+              {% include "admin/_blob.html" with icon=organizer.icon color=organizer.blob size=56 icon_size=28 %}
+              <h3 class="verify-card__name">{{ organizer.name }}</h3>
+              <span class="ui-badge ui-badge--type verify-card__type">{{ organizer.type }}</span>
+              <p class="verify-card__meta">{{ organizer.city }} · Submitted on {{ organizer.submitted_on }}</p>
+              <p class="verify-card__email">{{ organizer.email }}</p>
+              <a class="verify-card__document" href="{{ organizer.document_url }}" target="_blank" rel="noreferrer">View document ↗</a>
+              <div class="verify-card__actions">
+                <button type="button" class="ui-button ui-button--approve verify-card__button" data-action="approve-org" data-id="{{ organizer.id }}" data-name="{{ organizer.name }}">Approve</button>
+                <button type="button" class="ui-button ui-button--reject verify-card__button" data-action="reject-org" data-id="{{ organizer.id }}" data-name="{{ organizer.name }}">Reject</button>
+              </div>
+            </article>
+            {% empty %}
+            <div class="verify-empty admin-card"><div class="empty-state">No organizers to verify right now.</div></div>
+            {% endfor %}
+          </div>
+          <p class="verify-footnote">Check for a readable document, an official contact and a consistent profile.</p>
+        </section>
+
+        <!-- PUBLICATIONS TO REVIEW -->
+        <section id="review-publications" class="admin-section review-section" aria-labelledby="review-heading">
+          <div class="page-title review-section__title">
+            <h2 class="page-title__heading">Publications to <span class="page-title__italic">review</span></h2>
+            <p class="page-title__subtitle">Check the information, dates and application link.</p>
+          </div>
+          <span id="review-heading" class="visually-hidden">Publications to review</span>
+
+          <div class="review-tabs" role="tablist" aria-label="Publication categories">
+            {% for tab in review_tabs %}
+            <button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" class="review-tab{% if forloop.first %} review-tab--active{% endif %}" data-review-tab="{{ tab }}">{{ tab }}</button>
+            {% endfor %}
+          </div>
+          <p class="review-caption" id="reviewCaption">All categories</p>
+
+          <div class="review-table admin-card">
+            <div class="review-table__header" aria-hidden="true">
+              <span>Publication</span><span>Organizer</span><span>Category</span><span>Deadline</span><span>Submitted on</span><span>Decision</span>
+            </div>
+            <div class="review-table__body" id="reviewTableBody">
+              {% for pub in pending_publications %}
+              <article class="review-row" data-pub-id="{{ pub.id }}" data-category="{{ pub.category }}" data-title="{{ pub.title }}" data-organizer="{{ pub.organizer }}" data-location="{{ pub.location }}" data-deadline="{{ pub.deadline_day }} {{ pub.deadline_year }}" data-submitted="{{ pub.submitted_day }} {{ pub.submitted_year }}" data-status="{{ pub.status }}">
+                <div class="review-row__publication">
+                  <span class="ui-photo ui-photo--{{ pub.photo|lower }} review-row__photo" style="width:56px;height:56px" aria-hidden="true"></span>
+                  <div class="review-row__text">
+                    <h3 class="review-row__title">{{ pub.title }}</h3>
+                    <p class="review-row__location">{{ pub.location }}</p>
+                  </div>
+                </div>
+                <p class="review-row__organizer">{{ pub.organizer }}</p>
+                <div class="review-row__category"><span class="ui-badge ui-badge--{{ pub.badge_variant }}">{{ pub.category }}</span></div>
+                <p class="review-row__date"><span>{{ pub.deadline_day }}</span><span>{{ pub.deadline_year }}</span></p>
+                <p class="review-row__date"><span>{{ pub.submitted_day }}</span><span>{{ pub.submitted_year }}</span></p>
+                <div class="review-row__decision">
+                  <div class="review-row__actions">
+                    <form method="post" action="{% url 'dashboard:approve_event' pub.id %}" style="display: contents;">
+                      {% csrf_token %}
+                      <button type="submit" class="ui-button ui-button--approve review-row__approve">Approve</button>
+                    </form>
+                    <button type="button" class="ui-button ui-button--reject review-row__reject" data-action="reject-pub" data-id="{{ pub.id }}" data-title="{{ pub.title }}">Reject</button>
+                  </div>
+                  <button type="button" class="review-row__details" data-action="view-pub" data-id="{{ pub.id }}">View details</button>
+                </div>
+              </article>
+              {% empty %}
+              <div class="empty-state" id="reviewEmpty">No publications to review.</div>
+              {% endfor %}
+            </div>
+            <p class="review-table__footer">Recent applications · You can change a decision before confirming.</p>
+          </div>
+        </section>
+
+        <!-- ALL PUBLICATIONS -->
+        <section id="all-publications" class="admin-section all-publications-section" aria-labelledby="allpub-heading">
+          <div class="all-publications-card admin-card">
+            <h2 class="all-publications-card__title" id="allpub-heading">All publications</h2>
+            <p class="all-publications-card__subtitle">Overview of publications and their status.</p>
+            <div class="all-publications-list">
+              {% for pub in all_publications %}
+              <div class="all-publications-row" data-allpub-title="{{ pub.title|lower }}" data-allpub-organizer="{{ pub.organizer|lower }}">
+                <span class="all-publications-row__title">{{ pub.title }}</span>
+                <span class="all-publications-row__organizer">{{ pub.organizer }}</span>
+                <span class="ui-badge ui-badge--{% if pub.status == 'Approved' %}approved{% elif pub.status == 'Pending' %}pending{% else %}draft{% endif %} all-publications-row__badge">{{ pub.status }}</span>
+                <button type="button" class="all-publications-row__details" data-action="view-pub-static" data-title="{{ pub.title }}" data-organizer="{{ pub.organizer }}" data-category="{{ pub.category }}" data-location="{{ pub.location }}" data-deadline="{{ pub.deadline_day }} {{ pub.deadline_year }}" data-submitted="{{ pub.submitted_day }} {{ pub.submitted_year }}" data-status="{{ pub.status }}">Details</button>
+              </div>
+              {% empty %}
+              <div class="empty-state">No publications yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+
+        <!-- ORGANIZER ACCOUNTS -->
+        <section id="organizer-accounts" class="admin-section accounts-section" aria-labelledby="accounts-heading">
+          <div class="page-title accounts-section__title">
+            <h2 class="page-title__heading" id="accounts-heading">Organizer <span class="page-title__italic">accounts</span></h2>
+            <p class="page-title__subtitle">A clear view of verified organizations on FindOpp.</p>
+          </div>
+
+          <div class="accounts-filters">
+            <div class="ui-search ui-field">
+              {% include "admin/_icon.html" with name="search" size=18 tone="secondary" class_name="ui-search__icon" %}
+              <input class="ui-search__input" id="accountSearch" type="search" placeholder="Search organizers..." aria-label="Search organizer accounts" />
+            </div>
+            <label class="ui-select ui-field">
+              <span class="visually-hidden">Status</span>
+              <select class="ui-select__control" id="accountStatus">
+                <option value="all">Status: all</option>
+                <option value="approved">Verified</option>
+                <option value="pending">Pending</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <svg class="ui-icon ui-icon--secondary ui-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </label>
+            <label class="ui-select ui-field">
+              <span class="visually-hidden">Sort by</span>
+              <select class="ui-select__control" id="accountSort">
+                <option value="name">Name A-Z</option>
+                <option value="recent">Most recent</option>
+              </select>
+              <svg class="ui-icon ui-icon--secondary ui-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </label>
+          </div>
+
+          <div class="accounts-table admin-card">
+            <div class="accounts-table__header" aria-hidden="true">
+              <span>Organization</span><span>Type</span><span>City</span><span>Status</span><span>Action</span>
+            </div>
+            <div id="accountsBody">
+              {% for org in organizers %}
+              <article class="accounts-row" data-account-name="{{ org.name|lower }}" data-account-status="{{ org.decision }}" data-account-city="{{ org.city|lower }}">
+                <div class="accounts-row__org">
+                  {% include "admin/_blob.html" with icon=org.icon color=org.blob size=28 icon_size=14 class_name="accounts-row__icon" %}
+                  <span class="accounts-row__name">{{ org.name }}</span>
+                </div>
+                <span class="accounts-row__type">{{ org.type }}</span>
+                <span class="accounts-row__city">{{ org.city }}</span>
+                <div class="accounts-row__badge-wrapper">
+                  <span class="ui-badge ui-badge--{% if org.decision == 'approved' %}approved{% elif org.decision == 'rejected' %}rejected{% else %}pending{% endif %} accounts-row__badge">{% if org.decision == 'approved' %}Verified{% elif org.decision == 'rejected' %}Rejected{% else %}Pending{% endif %}</span>
+                </div>
+                <button type="button" class="ui-button ui-button--soft accounts-row__open" data-action="view-org" data-name="{{ org.name }}" data-type="{{ org.type }}" data-city="{{ org.city }}" data-email="{{ org.email }}" data-submitted="{{ org.submitted_on }}" data-status="{{ org.decision }}">Open</button>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="admin-section reports-section" aria-labelledby="reports-heading">
+          <div class="page-title reports-section__title">
+            <h2 class="page-title__heading" id="reports-heading">Reports</h2>
+            <p class="page-title__subtitle">Follow up on reports submitted by organizers.</p>
+          </div>
+          <div class="reports-card admin-card">
+            <ul class="reports-list">
+              {% for report in reports %}
+              <li class="reports-row">
+                {% include "admin/_blob.html" with icon=report.icon color=report.blob size=28 icon_size=14 %}
+                <div class="reports-row__text">
+                  <p class="reports-row__title">{{ report.title }}</p>
+                  <p class="reports-row__organizer">{{ report.organizer }}</p>
+                </div>
+                <button type="button" class="ui-button ui-button--soft reports-row__review" data-action="view-report" data-title="{{ report.title }}" data-organizer="{{ report.organizer }}">Review</button>
+              </li>
+              {% empty %}
+              <li class="empty-state">No reports.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section id="categories" class="admin-section categories-section" aria-labelledby="categories-heading">
+          <div class="page-title categories-section__title">
+            <h2 class="page-title__heading" id="categories-heading">Categories</h2>
+            <p class="page-title__subtitle">Overview of categories visible on the platform.</p>
+          </div>
+          <div class="categories-cards">
+            {% for cat in categories %}
+            <article class="category-card admin-card">
+              {% include "admin/_blob.html" with icon=cat.icon color=cat.blob size=42 icon_size=20 %}
+              <p class="category-card__name" style="color: {{ cat.color }};">{{ cat.name }}</p>
+              <p class="category-card__count">{{ cat.count }} publications</p>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="admin-section settings-section" aria-labelledby="settings-heading">
+          <div class="page-title settings-section__title">
+            <h2 class="page-title__heading" id="settings-heading">Moderation settings</h2>
+            <p class="page-title__subtitle">Simple settings to frame validation on the platform.</p>
+          </div>
+          <div class="settings-card admin-card">
+            <div class="settings-row settings-row--first">
+              <div>
+                <p class="settings-row__title">Manual approval before publishing</p>
+                <p class="settings-row__description">Every publication is reviewed before going live.</p>
+              </div>
+              <button type="button" class="settings-toggle {% if settings.manual_approval %}settings-toggle--on{% endif %}" id="toggleManual" aria-pressed="{% if settings.manual_approval %}true{% else %}false{% endif %}" aria-label="Manual approval before publishing">
+                <span class="settings-toggle__knob"></span>
+              </button>
+            </div>
+            <div class="settings-divider settings-divider--first"></div>
+
+            <div class="settings-row settings-row--second">
+              <div>
+                <p class="settings-row__title">Maximum review time</p>
+                <p class="settings-row__description">Target time before a publication is reviewed.</p>
+              </div>
+              <div class="settings-segmented" role="radiogroup" aria-label="Maximum review time">
+                {% for opt in review_time_options %}
+                <button type="button" role="radio" aria-checked="{% if settings.review_time == opt %}true{% else %}false{% endif %}" class="settings-segment{% if settings.review_time == opt %} settings-segment--selected{% endif %}" data-review-time="{{ opt }}">{{ opt }}</button>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="settings-divider settings-divider--second"></div>
+
+            <div class="settings-row settings-row--third">
+              <div>
+                <p class="settings-row__title">Rejection reason required</p>
+                <p class="settings-row__description">Helps organizers understand the decision.</p>
+              </div>
+              <span class="settings-pill">Required</span>
+            </div>
+
+            <button type="button" class="ui-button ui-button--primary settings-save" id="saveSettingsBtn">Save settings</button>
+            <span class="settings-success" id="settingsSaved" hidden>Saved.</span>
+          </div>
+          <p class="settings-footer">Settings are shown for the demo interface.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail modal -->
+  <div class="modal-overlay" id="detailModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailModalTitle"></h3>
+        <button type="button" class="modal-close" id="detailModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <dl class="modal-detail-list" id="detailModalList"></dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="ui-button ui-button--soft" id="detailModalOk">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject modal -->
+  <div class="modal-overlay" id="rejectModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rejectModalTitle">Reject</h3>
+        <button type="button" class="modal-close" id="rejectModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 16px;color:var(--text-secondary);font-size:13px;">A reason is required before rejecting <strong id="rejectTargetName"></strong>.</p>
+        <label class="modal-field-label" for="rejectReason">Reason</label>
+        <textarea class="ui-textarea" id="rejectReason" placeholder="Explain why this submission was rejected..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="ui-button ui-button--soft" id="rejectCancel">Cancel</button>
+        <button type="button" class="ui-button ui-button--reject" id="rejectConfirm" disabled>Confirm rejection</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/admin-dashboard.js' %}"></script>
+</body>
+</html>
