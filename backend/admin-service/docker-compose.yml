@@ -26,11 +26,11 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       DB_HOST: admin-db
       DB_PORT: "3306"
-      RABBITMQ_HOST: host.docker.internal
+      RABBITMQ_HOST: ${M1_IP}
       RABBITMQ_PORT: "5672"
       RABBITMQ_USER: findopp
       AUTH_SERVICE_URL: http://host.docker.internal:8001
-      ORGANIZER_SERVICE_URL: http://host.docker.internal:8004
+      ORGANIZER_SERVICE_URL: http://${M2_IP}:8004
       RABBITMQ_PASS: ${RABBITMQ_PASS}
     extra_hosts:
       - "host.docker.internal:host-gateway"

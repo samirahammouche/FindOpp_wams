@@ -1,7 +1,7 @@
 {
   "service": {
     "name": "auth-service",
-    "address": "host.docker.internal",
+    "address": "M1_IP",
     "port": 8001,
     "tags": [
       "traefik.enable=true",
@@ -9,7 +9,7 @@
       "traefik.http.services.auth.loadbalancer.server.port=8001"
     ],
     "check": {
-      "http": "http://host.docker.internal:8001/api/auth/health/",
+      "http": "http://M1_IP:8001/api/auth/health/",
       "interval": "10s"
     }
   }

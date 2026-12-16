@@ -8,7 +8,7 @@ services:
       INTERNAL_API_KEY: ${INTERNAL_API_KEY}
       ALLOWED_HOSTS: "*"
       SQLITE_PATH: /data/auth_db.sqlite3
-      ORGANIZER_SERVICE_URL: http://host.docker.internal:8004
+      ORGANIZER_SERVICE_URL: http://${M2_IP}:8004
     volumes:
       - auth-data:/data
       - auth-uploads:/app/private_uploads

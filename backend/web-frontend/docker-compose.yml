@@ -6,7 +6,7 @@ services:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
       DJANGO_DEBUG: "False"
       ALLOWED_HOSTS: "*"
-      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS}
+      CSRF_TRUSTED_ORIGINS: http://${M1_IP}
       SQLITE_PATH: /data/db.sqlite3
       AUTH_SERVICE_URL: http://${M1_IP}
       ADMIN_SERVICE_URL: http://${M1_IP}

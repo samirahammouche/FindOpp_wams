@@ -19,7 +19,7 @@ services:
     command: ["python", "manage.py", "start_consumer"]
     environment:
       SQLITE_PATH: /data/db.sqlite3
-      RABBITMQ_HOST: host.docker.internal
+      RABBITMQ_HOST: ${M1_IP}
       RABBITMQ_PORT: "5672"
       RABBITMQ_USER: findopp
       RABBITMQ_PASS: ${RABBITMQ_PASS}

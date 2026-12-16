@@ -1,7 +1,7 @@
 {
   "service": {
     "name": "admin-service",
-    "address": "host.docker.internal",
+    "address": "M1_IP",
     "port": 8002,
     "tags": [
       "traefik.enable=true",
@@ -9,7 +9,7 @@
       "traefik.http.services.admin.loadbalancer.server.port=8002"
     ],
     "check": {
-      "http": "http://host.docker.internal:8002/api/admin/health/",
+      "http": "http://M1_IP:8002/api/admin/health/",
       "interval": "10s"
     }
   }

@@ -1,7 +1,7 @@
 {
   "service": {
     "name": "organizer-service",
-    "address": "host.docker.internal",
+    "address": "M2_IP",
     "port": 8004,
     "tags": [
       "traefik.enable=true",
@@ -9,7 +9,7 @@
       "traefik.http.services.organizer.loadbalancer.server.port=8004"
     ],
     "check": {
-      "http": "http://host.docker.internal:8004/health/",
+      "http": "http://M2_IP:8004/health/",
       "interval": "10s"
     }
   }

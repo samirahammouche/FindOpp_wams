@@ -1,7 +1,7 @@
 {
   "service": {
     "name": "event-service",
-    "address": "host.docker.internal",
+    "address": "M2_IP",
     "port": 8003,
     "tags": [
       "traefik.enable=true",
@@ -9,7 +9,7 @@
       "traefik.http.services.events.loadbalancer.server.port=8003"
     ],
     "check": {
-      "http": "http://host.docker.internal:8003/api/events/health/",
+      "http": "http://M2_IP:8003/api/events/health/",
       "interval": "10s"
     }
   }

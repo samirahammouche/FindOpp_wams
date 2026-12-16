@@ -1,7 +1,7 @@
 {
   "service": {
     "name": "frontend",
-    "address": "host.docker.internal",
+    "address": "M1_IP",
     "port": 8000,
     "tags": [
       "traefik.enable=true",
@@ -10,7 +10,7 @@
       "traefik.http.services.frontend.loadbalancer.server.port=8000"
     ],
     "check": {
-      "http": "http://host.docker.internal:8000/",
+      "http": "http://M1_IP:8000/",
       "interval": "10s"
     }
   }
