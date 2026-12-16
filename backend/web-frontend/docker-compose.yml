@@ -1,0 +1,24 @@
+services:
+  web-frontend:
+    build: .
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      DJANGO_DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS}
+      SQLITE_PATH: /data/db.sqlite3
+      AUTH_SERVICE_URL: http://${M1_IP}
+      ADMIN_SERVICE_URL: http://${M1_IP}
+      EVENT_SERVICE_URL: http://${M1_IP}
+      ORGANIZER_SERVICE_URL: http://${M1_IP}
+    volumes:
+      - web-data:/data
+    ports:
+      - "8000:8000"
+volumes:
+  web-data:
+networks:
+  default:
+    external: true
+    name: findopp-network
