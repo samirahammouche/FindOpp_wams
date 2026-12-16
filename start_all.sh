@@ -2,7 +2,7 @@
 cd "$(dirname "$0")"
 (cd infra && docker compose up -d)
 sleep 5
-for d in backend/auth-service backend/admin-service backend/event-service backend/organizer-service-2 frontend; do
+for d in backend/auth-service backend/admin-service backend/event-service backend/organizer-service-2 backend/web-frontend; do
   echo "== $d"; (cd "$d" && docker compose up -d --build 2>&1 | tail -3)
 done
 sleep 20

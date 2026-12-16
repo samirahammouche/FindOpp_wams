@@ -2,15 +2,15 @@
   "service": {
     "name": "frontend",
     "address": "host.docker.internal",
-    "port": 3000,
+    "port": 8000,
     "tags": [
       "traefik.enable=true",
       "traefik.http.routers.frontend.rule=PathPrefix(`/`)",
       "traefik.http.routers.frontend.priority=1",
-      "traefik.http.services.frontend.loadbalancer.server.port=3000"
+      "traefik.http.services.frontend.loadbalancer.server.port=8000"
     ],
     "check": {
-      "http": "http://host.docker.internal:3000/",
+      "http": "http://host.docker.internal:8000/",
       "interval": "10s"
     }
   }
