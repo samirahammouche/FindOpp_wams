@@ -4,8 +4,8 @@ FindOpp is a web platform that helps students discover events and opportunities 
 Visitors can search and browse approved events without an account, organizers publish and manage their
 own events, and administrators validate accounts and moderate content.
 
-The project is built with a **microservices architecture**: independent Django REST services, a React
-frontend, and an infrastructure layer (Traefik, Consul, RabbitMQ).
+The project is built with a **microservices architecture**: independent Django REST services, a Django
+template web frontend, and an infrastructure layer (Traefik, Consul, RabbitMQ).
 
 > University project: UMBB, Faculty of Sciences, ING4 GL, WAMS 2026.
 > Supervisor: Mr. Yahiaten
@@ -48,7 +48,7 @@ Only events with the status `APPROUVEE` are visible to visitors.
 | Admin | `backend/admin-service` | 8002 | Validate or reject organizers and events, suspend accounts, activity log |
 | Event | `backend/event-service` | 8003 | Events, categories, statuses, public search (keywords, filters, sorting, pagination) |
 | Organizer | `backend/organizer-service` | 8004 | Organizer profile (name, description, logo, contacts) and their publications |
-| Frontend | `frontend` | 3000 | React website consuming the APIs |
+| Web frontend | `backend/web-frontend` | 8000 | Django template website (server-rendered pages) consuming the APIs through Traefik |
 
 Each service is an independent Django project with its **own database** and its own `requirements.txt`.
 Services never share a database: they communicate through REST calls or RabbitMQ messages, and refer to
@@ -70,7 +70,7 @@ each other's data by id only (for example, an event stores `organizerId`).
 | `/api/organizers` | organizer-service |
 | `/api/events` | event-service |
 | `/api/admin` | admin-service |
-| `/` | frontend |
+| `/` | web-frontend |
 
 ### Main flows
 
@@ -88,13 +88,13 @@ FindOpp/
 │   ├── auth-service/
 │   ├── admin-service/
 │   ├── event-service/
-│   └── organizer-service/
-├── frontend/
+│   ├── organizer-service/
+│   └── web-frontend/    # Django templates (the website)
 ├── infra/
 │   ├── traefik/
 │   ├── consul/
 │   └── rabbitmq/
-├── deploy/            # one docker-compose file per server
+├── deploy/            # machine1.sh, machine2.sh, ips.env (two-machine deployment)
 ├── docs/              # UML design document, project spec, technical report
 ├── .gitignore
 └── README.md
@@ -130,20 +130,11 @@ python manage.py migrate
 python manage.py runserver 8001
 ```
 
-### 3. Run the frontend
+### 3. Run the web frontend
 
-```bash
-cd frontend
-npm install
-npm start
-```
-
-The website is then available at http://localhost:3000.
-
-### Django template frontend
-
-The server-rendered home, sign-in, and organizer sign-up pages are in `backend/web-frontend`.
-Run this frontend separately with the API services available at the URLs in its `.env.example`:
+The website is rendered by Django templates in `backend/web-frontend` (home, events, sign-in,
+organizer sign-up, organizer and admin spaces). It calls the API services at the URLs set in its
+`.env.example`:
 
 ```bash
 cd backend/web-frontend
@@ -155,7 +146,27 @@ python manage.py migrate
 python manage.py runserver 8000
 ```
 
-The Django frontend is then available at http://localhost:8000.
+The website is then available at http://localhost:8000.
+
+### 4. Deploy on two machines (Docker)
+
+| Machine | Components |
+|---|---|
+| Machine 1 | Traefik, Consul, RabbitMQ, auth-service, admin-service (+ MySQL), web-frontend |
+| Machine 2 | event-service (+ RabbitMQ consumer), organizer-service |
+
+1. On both machines: install Docker and put each service's `.env` file in its folder (never commit them).
+2. Write the IP addresses of both machines in `deploy/ips.env` (`M1_IP`, `M2_IP`), identical on both.
+3. Start machine 1, then machine 2 (Git Bash):
+
+```bash
+bash deploy/machine1.sh
+bash deploy/machine2.sh
+```
+
+The site is then served by Traefik at `http://<M1_IP>` (Traefik dashboard on 8080, Consul on 8500,
+RabbitMQ on 15672). To run everything on a single machine, put the same IP on both lines of
+`deploy/ips.env`.
 
 ## Git workflow
 
@@ -184,5 +195,3 @@ The `docs/` folder contains:
 | Gougache Mellissa 
 | Toudji Yousra 
 | Dziri Nafila 
-
-Supervisor: Mr. Yahiaten
