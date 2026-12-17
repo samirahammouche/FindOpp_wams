@@ -183,6 +183,8 @@
   rejectConfirm?.addEventListener('click', () => {
     if (!pendingReject || !rejectReason.value.trim()) return;
     const { kind, rowEl, name } = pendingReject;
+    if (kind === 'publication') return postAction('events/' + pendingReject.id + '/reject/', rejectReason.value.trim());
+    if (kind === 'organizer') return postAction('organizers/' + pendingReject.id + '/reject/', rejectReason.value.trim());
     if (rowEl) rowEl.remove();
     addActivity(`${name} was rejected.`, kind === 'organizer' ? 'medal' : 'book', kind === 'organizer' ? 'mint' : 'blue');
     if (kind === 'organizer') bumpCount('kpiPendingOrgs', -1);
@@ -214,6 +216,7 @@
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === 'approve-org') {
+      return postAction('organizers/' + btn.dataset.id + '/approve/');
       const card = btn.closest('.verify-card');
       const name = btn.dataset.name;
       card?.remove();
@@ -317,3 +320,19 @@
   // initial
   onScroll();
 })();
+
+function postAction(path, reason) {
+  const form = document.createElement('form');
+  form.method = 'post';
+  form.action = '/dashboard/' + path;
+  const token = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  [['csrfmiddlewaretoken', token], ['reason', reason || '']].forEach(([n, v]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = n;
+    input.value = v;
+    form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+}
